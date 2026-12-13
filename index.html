@@ -1,968 +1,427 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
-    <title>Madrugada — pra quem trabalha enquanto a cidade dorme</title>
-    <meta name="description" content="Controle de ponto, escala 12x36 e dobras para vigilantes e trabalhadores noturnos." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        color-scheme: light dark;
-        --bg: #edf0f6;
-        --surface: #ffffff;
-        --surface-2: #e3e9f2;
-        --ink: #141b2c;
-        --muted: #57637a;
-        --amber: #e8890c;
-        --amber-soft: #fdf0da;
-        --amber-ink: #8a5200;
-        --line: rgba(20, 27, 44, 0.13);
-        --sky-top: #c9dcf2;
-        --sky-bottom: #f7e2bd;
-        --building: #33405e;
-        --building-far: #5b6c8f;
-        --window: #ffd98a;
-        --star-opacity: 0;
-        --orb: #f5b93f;
-        --orb-glow: rgba(245, 185, 63, 0.45);
-        --phone-bg: #101828;
-        --phone-ink: #eef1f8;
-        --phone-muted: #93a1bb;
-        --shadow: 0 24px 60px rgba(20, 27, 44, 0.16);
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #070b16;
-          --surface: #0e1526;
-          --surface-2: #141e36;
-          --ink: #eef1f8;
-          --muted: #9aa7c2;
-          --amber: #ffb340;
-          --amber-soft: rgba(255, 179, 64, 0.12);
-          --amber-ink: #ffc978;
-          --line: rgba(238, 241, 248, 0.12);
-          --sky-top: #060a18;
-          --sky-bottom: #1c2c4e;
-          --building: #04060d;
-          --building-far: #101a30;
-          --window: #ffca6a;
-          --star-opacity: 1;
-          --orb: #f4ead2;
-          --orb-glow: rgba(244, 234, 210, 0.28);
-          --phone-bg: #0b1120;
-          --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-        }
-      }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM Internet</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--text:#18181b;--muted:#71717a;--line:#e4e4e7;--accent:#2563eb;--accent2:#1d4ed8;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--radius:16px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--accent);text-decoration:none}button,input,select,textarea{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0 22px}
+.logo{font-weight:800;letter-spacing:-.04em;font-size:28px}.logo span{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.grid{display:grid;gap:16px}.grid2{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.wrap{padding:14px}}
+h1{font-size:34px;letter-spacing:-.05em;margin:0 0 8px}h2{font-size:22px;letter-spacing:-.03em;margin:0 0 12px}h3{margin:0 0 8px}
+.muted{color:var(--muted)}.small{font-size:13px}.notice{border:1px solid #fde68a;background:#fffbeb;color:#92400e;border-radius:14px;padding:14px;line-height:1.45}
+.btn{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:650}
+.btn:hover{border-color:#cbd5e1}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent2)}
+.btn.danger{color:var(--bad)}.btn.smallbtn{padding:7px 11px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;color:var(--text)}
+label{display:grid;gap:6px;font-size:13px;font-weight:650;color:#3f3f46}form{display:grid;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}.grow{flex:1}
+.nav{display:flex;gap:8px;overflow:auto;padding:4px 0 16px}.nav button{white-space:nowrap}
+.nav button.active{background:var(--text);color:#fff;border-color:var(--text)}
+.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;background:#fafafa}
+.pill.ok{color:var(--ok);border-color:#bbf7d0;background:#f0fdf4}.pill.warn{color:var(--warn);border-color:#fde68a;background:#fffbeb}.pill.bad{color:var(--bad);border-color:#fecaca;background:#fef2f2}
+.list{display:grid;gap:12px}.item{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.metric{font-size:34px;font-weight:800;letter-spacing:-.05em}.bar{height:8px;background:#f1f5f9;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.hidden{display:none!important}.auth{max-width:460px;margin:5vh auto}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+audio{width:100%;margin-top:10px}.history{border-left:2px solid var(--line);padding-left:14px;display:grid;gap:10px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:14px}.kv b{color:var(--muted);font-weight:650}
+@media(max-width:560px){.kv{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}h1{font-size:29px}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script>
+'use strict';
+/*
+  CRM Internet — versão estática para GitHub Pages.
+  Tudo fica no localStorage deste navegador. Não há servidor nem banco compartilhado.
+  Senhas nunca são salvas em texto puro: guardamos apenas hash SHA-256 com salt.
+*/
+const STORAGE_KEY = 'crmInternetPagesV1';
+const STATUSES = ['Aguardando auditoria','Em auditoria','Pendente documento','Pendente endereço/cobertura','Pendente contato com cliente','Aprovada','Reprovada','OS gerada','Agendada','Reagendar','Cliente ausente','Sem cobertura','Instalada','Cancelada','Estorno'];
+const LEAD_STATUSES = ['Novo','Em contato','Proposta enviada','Sem cobertura','Convertido','Perdido'];
+const ROLES = {admin:'Admin', backoffice:'Backoffice', vendedor:'Vendedor'};
+let state = loadState();
+let view = 'painel';
+let authMode = 'login';
+let selectedSaleId = null;
+let editingPlanId = null;
+let editingLeadId = null;
+let leadSearch = '';
+const recordingUrls = new Map(); // URLs temporárias dos áudios enviados nesta sessão.
 
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: "Archivo", system-ui, sans-serif;
-        font-size: 17px;
-        line-height: 1.55;
-        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
-        -webkit-font-smoothing: antialiased;
-      }
-      h1, h2, h3 { font-family: "Bricolage Grotesque", "Archivo", sans-serif; line-height: 1.05; margin: 0; }
-      p { margin: 0; }
-      a { color: inherit; }
-      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
-      .mono { font-family: "IBM Plex Mono", monospace; }
-
-      /* ---------- nav ---------- */
-      nav {
-        position: absolute; top: 0; left: 0; right: 0; z-index: 5;
-      }
-      .nav-inner {
-        display: flex; align-items: center; justify-content: space-between;
-        gap: 16px; padding-top: 20px; padding-bottom: 20px;
-      }
-      .logo {
-        display: inline-flex; align-items: center; gap: 10px;
-        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
-        font-size: 1.3rem; letter-spacing: -0.01em; text-decoration: none;
-        min-height: 44px;
-      }
-      .logo svg { display: block; }
-      .nav-links { display: flex; align-items: center; gap: 6px; }
-      .nav-links a {
-        text-decoration: none; font-weight: 500; font-size: 0.98rem;
-        padding: 10px 14px; border-radius: 999px; min-height: 44px;
-        display: inline-flex; align-items: center;
-      }
-      .nav-links a:hover { background: var(--amber-soft); }
-      .btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-        background: var(--amber); color: #231300; font-weight: 600;
-        border: none; border-radius: 999px; padding: 14px 26px;
-        font-size: 1rem; font-family: inherit; cursor: pointer;
-        text-decoration: none; min-height: 52px;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-        box-shadow: 0 10px 26px rgba(232, 137, 12, 0.35);
-      }
-      .btn:hover { transform: translateY(-2px); }
-      .btn.ghost {
-        background: transparent; color: var(--ink); box-shadow: none;
-        border: 1.5px solid var(--line);
-      }
-      @media (max-width: 640px) {
-        .nav-links a:not(.btn) { display: none; }
-        .nav-links .btn { padding: 10px 18px; min-height: 44px; }
-      }
-
-      /* ---------- hero ---------- */
-      .hero {
-        position: relative; overflow: hidden;
-        background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
-        padding: 132px 0 0;
-      }
-      .stars { position: absolute; inset: 0; opacity: var(--star-opacity); pointer-events: none; }
-      .star {
-        position: absolute; border-radius: 50%; background: #fff;
-        animation: twinkle 3.2s ease-in-out infinite;
-      }
-      @keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
-      .orb {
-        position: absolute; top: 96px; right: 8%;
-        width: 92px; height: 92px; border-radius: 50%;
-        background: var(--orb);
-        box-shadow: 0 0 70px 26px var(--orb-glow);
-        pointer-events: none;
-      }
-      .orb::after {
-        content: ""; position: absolute; inset: 0; border-radius: 50%;
-        background:
-          radial-gradient(circle at 34% 38%, rgba(0,0,0,0.10) 0 9px, transparent 10px),
-          radial-gradient(circle at 62% 60%, rgba(0,0,0,0.08) 0 13px, transparent 14px),
-          radial-gradient(circle at 48% 76%, rgba(0,0,0,0.07) 0 6px, transparent 7px);
-      }
-      @media (prefers-color-scheme: light) { .orb::after { display: none; } }
-      .hero-grid {
-        position: relative; z-index: 2;
-        display: grid; grid-template-columns: 1.15fr 0.85fr;
-        gap: 48px; align-items: center;
-        padding-bottom: 120px;
-      }
-      .hero h1 {
-        font-size: clamp(2.7rem, 6.4vw, 4.6rem);
-        font-weight: 800; letter-spacing: -0.02em;
-      }
-      .hero h1 .hl { color: var(--amber); }
-      .hero .sub {
-        margin-top: 22px; font-size: 1.18rem; color: var(--muted);
-        max-width: 34rem;
-      }
-      .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-      .hero-note { margin-top: 18px; font-size: 0.95rem; color: var(--muted); }
-      .hero-note .mono { color: var(--amber-ink); font-weight: 600; }
-
-      /* phone mockup */
-      .phone {
-        justify-self: center; width: min(320px, 86vw);
-        background: var(--phone-bg); color: var(--phone-ink);
-        border-radius: 40px; padding: 26px 24px 30px;
-        box-shadow: var(--shadow);
-        border: 1px solid rgba(255,255,255,0.08);
-        transform: rotate(2deg);
-      }
-      .phone .greet { font-size: 0.95rem; color: var(--phone-muted); }
-      .phone .clock {
-        font-family: "IBM Plex Mono", monospace; font-weight: 600;
-        font-size: 3.1rem; line-height: 1.1; letter-spacing: -0.02em;
-      }
-      .phone .status {
-        display: inline-flex; align-items: center; gap: 8px;
-        background: rgba(255, 179, 64, 0.14); color: #ffc978;
-        border-radius: 999px; padding: 6px 14px;
-        font-size: 0.88rem; font-weight: 600; margin-top: 10px;
-      }
-      .status .dot {
-        width: 8px; height: 8px; border-radius: 50%; background: #ffb340;
-        animation: pulse 1.8s ease-in-out infinite;
-      }
-      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
-      .phone-rows { margin-top: 24px; display: grid; gap: 0; }
-      .phone-row {
-        display: flex; justify-content: space-between; align-items: baseline;
-        padding: 13px 2px; border-top: 1px solid rgba(255,255,255,0.09);
-        font-size: 0.98rem;
-      }
-      .phone-row .k { color: var(--phone-muted); }
-      .phone-row .v { font-family: "IBM Plex Mono", monospace; font-weight: 600; }
-      .phone-row .v.amber { color: #ffb340; }
-
-      .skyline { position: absolute; left: 0; right: 0; bottom: -2px; z-index: 1; pointer-events: none; }
-      .skyline svg { display: block; width: 100%; height: 110px; }
-
-      @media (max-width: 860px) {
-        .hero { padding-top: 112px; }
-        .hero-grid { grid-template-columns: 1fr; gap: 44px; padding-bottom: 150px; }
-        .orb { width: 62px; height: 62px; top: 84px; right: 6%; }
-        .phone { transform: rotate(0deg); }
-      }
-
-      /* ---------- sections ---------- */
-      section { padding: 84px 0; }
-      .sec-head { max-width: 40rem; margin-bottom: 44px; }
-      .sec-head h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 800; letter-spacing: -0.015em; }
-      .sec-head p { margin-top: 14px; color: var(--muted); font-size: 1.08rem; }
-
-      .feature { display: grid; grid-template-columns: 72px 1fr 1.2fr; gap: 24px; padding: 30px 0; border-top: 1px solid var(--line); align-items: baseline; }
-      .feature:last-child { border-bottom: 1px solid var(--line); }
-      .feature .num { font-family: "IBM Plex Mono", monospace; color: var(--amber); font-weight: 600; font-size: 1.05rem; }
-      .feature h3 { font-size: 1.45rem; font-weight: 600; }
-      .feature p { color: var(--muted); }
-      @media (max-width: 720px) {
-        .feature { grid-template-columns: 44px 1fr; }
-        .feature p { grid-column: 2; }
-      }
-
-      /* ---------- calculator ---------- */
-      .calc-section { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-      .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-      @media (max-width: 820px) { .calc-grid { grid-template-columns: 1fr; gap: 36px; } }
-      .field { margin-bottom: 30px; }
-      .field label { display: block; font-weight: 600; margin-bottom: 12px; }
-      .stepper { display: flex; align-items: center; gap: 18px; }
-      .stepper button {
-        width: 52px; height: 52px; border-radius: 50%; flex: none;
-        border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
-        font-size: 1.5rem; line-height: 1; cursor: pointer; font-family: inherit;
-      }
-      .stepper button:active { background: var(--amber-soft); }
-      .stepper .qtd {
-        font-family: "IBM Plex Mono", monospace; font-size: 2.2rem; font-weight: 600;
-        min-width: 3.2rem; text-align: center;
-      }
-      .stepper .qtd-label { color: var(--muted); }
-      input[type="range"] { width: 100%; accent-color: var(--amber); height: 44px; cursor: pointer; }
-      .money-input {
-        display: flex; align-items: center; gap: 8px;
-        border: 1.5px solid var(--line); border-radius: 16px;
-        padding: 6px 18px; background: var(--bg); max-width: 260px;
-      }
-      .money-input span { color: var(--muted); font-weight: 600; }
-      .money-input input {
-        border: none; background: transparent; color: var(--ink);
-        font-family: "IBM Plex Mono", monospace; font-size: 1.35rem; font-weight: 600;
-        width: 100%; min-height: 48px; outline: none;
-      }
-      .total-card {
-        background: var(--phone-bg); color: var(--phone-ink);
-        border-radius: 28px; padding: 38px 36px; box-shadow: var(--shadow);
-      }
-      .total-card .t-label { color: var(--phone-muted); font-size: 1rem; }
-      .total-card .t-value {
-        font-family: "IBM Plex Mono", monospace; font-weight: 600;
-        font-size: clamp(2.4rem, 6vw, 3.4rem); color: #ffb340;
-        line-height: 1.15; letter-spacing: -0.02em;
-        transition: transform 0.18s ease;
-        display: inline-block;
-      }
-      .total-card .t-value.bump { transform: scale(1.05); }
-      .total-card .t-detail { margin-top: 14px; color: var(--phone-muted); font-size: 0.98rem; }
-      .total-card .t-detail .mono { color: var(--phone-ink); }
-
-      /* ---------- calendar ---------- */
-      .cal-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
-      .cal-head h3 { font-size: 1.5rem; font-weight: 600; }
-      .toggle { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 4px; }
-      .toggle button {
-        border: none; background: transparent; color: var(--muted);
-        font-family: inherit; font-weight: 600; font-size: 0.95rem;
-        padding: 10px 20px; border-radius: 999px; cursor: pointer; min-height: 44px;
-      }
-      .toggle button[aria-pressed="true"] { background: var(--amber); color: #231300; }
-      .cal {
-        display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
-        background: var(--surface); border: 1px solid var(--line);
-        border-radius: 24px; padding: 22px;
-      }
-      .cal .dow { text-align: center; font-size: 0.82rem; font-weight: 600; color: var(--muted); padding-bottom: 6px; }
-      .cal .day {
-        aspect-ratio: 1; display: flex; flex-direction: column;
-        align-items: center; justify-content: center; gap: 2px;
-        border-radius: 14px; font-family: "IBM Plex Mono", monospace;
-        font-size: 1rem; color: var(--muted); position: relative;
-        min-height: 44px;
-      }
-      .cal .day .tag { font-size: 0.62rem; font-family: "Archivo", sans-serif; font-weight: 600; letter-spacing: 0.04em; }
-      .cal .day.plantao { background: var(--phone-bg); color: #ffb340; font-weight: 600; }
-      .cal .day.plantao .tag { color: #93a1bb; }
-      .cal .day.hoje { outline: 2.5px solid var(--amber); outline-offset: -2.5px; }
-      .cal-legend { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 18px; color: var(--muted); font-size: 0.95rem; }
-      .cal-legend .sw {
-        display: inline-block; width: 16px; height: 16px; border-radius: 5px;
-        vertical-align: -3px; margin-right: 8px;
-      }
-      .sw-plantao { background: var(--phone-bg); }
-      .sw-folga { background: var(--surface-2); border: 1px solid var(--line); }
-      .sw-hoje { border: 2.5px solid var(--amber); background: transparent; }
-      @media (max-width: 560px) {
-        .cal { gap: 5px; padding: 14px; }
-        .cal .day { font-size: 0.9rem; border-radius: 10px; }
-        .cal .day .tag { display: none; }
-      }
-
-      /* ---------- settings ---------- */
-      .settings {
-        display: grid; grid-template-columns: repeat(2, 1fr);
-        gap: 22px 28px; max-width: 780px;
-      }
-      .set-field.wide { grid-column: 1 / -1; }
-      .set-field label { display: block; font-weight: 600; margin-bottom: 10px; }
-      .set-field input {
-        width: 100%; min-height: 56px; padding: 12px 18px;
-        border: 1.5px solid var(--line); border-radius: 16px;
-        background: var(--surface); color: var(--ink);
-        font-family: "IBM Plex Mono", monospace; font-size: 1.15rem; font-weight: 600;
-        outline: none;
-      }
-      .set-field input[type="text"] { font-family: "Archivo", sans-serif; font-weight: 500; }
-      .set-field input:focus { border-color: var(--amber); }
-      @media (max-width: 560px) { .settings { gap: 18px 14px; } }
-
-      /* ---------- calendar extras ---------- */
-      .cal-nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-      .cal-nav button {
-        width: 44px; height: 44px; border-radius: 50%; flex: none;
-        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
-        font-size: 1.3rem; line-height: 1; cursor: pointer; font-family: inherit;
-      }
-      .cal-nav button.hoje-btn {
-        width: auto; border-radius: 999px; padding: 0 18px;
-        font-size: 0.95rem; font-weight: 600;
-      }
-      .cal-nav button:active { background: var(--amber-soft); }
-      button.day { border: none; cursor: pointer; font-family: "IBM Plex Mono", monospace; }
-      button.day:hover { background: var(--surface-2); }
-      button.day:focus-visible { outline: 2.5px solid var(--amber); outline-offset: -2.5px; }
-      .cal .day.dobra { background: var(--amber); color: #231300; font-weight: 600; }
-      .cal .day.dobra:hover { background: var(--amber); }
-      .cal .day.dobra .tag { color: rgba(35, 19, 0, 0.65); }
-      .sw-dobra { background: var(--amber); }
-      .cal-hint { margin-top: 14px; color: var(--muted); font-size: 0.95rem; }
-      .pay { margin-top: 26px; max-width: 780px; }
-      .pay h4 {
-        font-family: "Bricolage Grotesque", sans-serif; font-size: 1.15rem;
-        font-weight: 600; margin: 0 0 6px;
-      }
-      .pay-row {
-        display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px;
-        padding: 13px 2px; border-top: 1px solid var(--line);
-      }
-      .pay-row .when { font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--amber-ink); }
-      .pay-row .what { color: var(--muted); }
-      .pay-row .what .mono { color: var(--ink); font-weight: 600; }
-      .pay-empty { color: var(--muted); padding-top: 4px; }
-
-      /* ---------- final ---------- */
-      .final {
-        position: relative; overflow: hidden; text-align: center;
-        background: linear-gradient(180deg, var(--sky-bottom), var(--sky-top));
-        padding: 96px 0 110px;
-      }
-      .final h2 { font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; max-width: 44rem; margin: 0 auto; }
-      .final p { margin: 20px auto 34px; color: var(--muted); max-width: 32rem; font-size: 1.1rem; }
-      footer { padding: 34px 0 44px; }
-      .foot-inner { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; color: var(--muted); font-size: 0.94rem; }
-
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-        .star, .status .dot { animation: none; }
-        .btn, .total-card .t-value { transition: none; }
-      }
-    </style>
-  </head>
-  <body>
-
-    <header class="hero">
-      <div class="stars" id="stars" aria-hidden="true"></div>
-      <div class="orb" aria-hidden="true"></div>
-
-      <nav>
-        <div class="wrap nav-inner">
-          <a class="logo" href="#">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8Z" fill="#e8890c"/>
-            </svg>
-            Madrugada
-          </a>
-          <div class="nav-links">
-            <a href="#recursos">Recursos</a>
-            <a href="#turno">Seu turno</a>
-            <a href="#dobras">Dobras</a>
-            <a href="#escala">Escala</a>
-            <a class="btn" href="#dobras">Testar agora</a>
-          </div>
-        </div>
-      </nav>
-
-      <div class="wrap hero-grid">
-        <div>
-          <h1>A cidade dorme.<br />Você <span class="hl">cuida dela</span>.</h1>
-          <p class="sub">
-            O Madrugada organiza a vida de quem trabalha à noite: ponto, escala
-            12x36 e o dinheiro das dobras — tudo num lugar só, sem caderno e sem
-            conta de cabeça no fim do turno. Ajusta pro seu horário e manda pros
-            colegas usarem também.
-          </p>
-          <div class="hero-ctas">
-            <a class="btn" href="#dobras">Calcular minhas dobras</a>
-            <a class="btn ghost" href="#escala">Ver a escala</a>
-          </div>
-          <p class="hero-note" id="hero-note">Carregando o relógio do turno…</p>
-        </div>
-
-        <div class="phone" aria-label="Prévia do aplicativo">
-          <p class="greet" id="greet">Boa noite</p>
-          <p class="clock" id="clock">--:--:--</p>
-          <span class="status"><span class="dot"></span><span id="status-text">Verificando turno…</span></span>
-          <div class="phone-rows">
-            <div class="phone-row"><span class="k">Entrada do ponto</span><span class="v" id="phone-ponto-entrada">17:45</span></div>
-            <div class="phone-row"><span class="k">Saída do ponto</span><span class="v" id="phone-ponto-saida">06:15</span></div>
-            <div class="phone-row"><span class="k">Dobras no mês</span><span class="v" id="phone-qtd">0</span></div>
-            <div class="phone-row"><span class="k">Total das dobras</span><span class="v amber" id="phone-total">R$ 0</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="skyline" aria-hidden="true"><svg id="skyline" preserveAspectRatio="none" viewBox="0 0 1440 110"></svg></div>
+function uid(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36)}
+function nowISO(){return new Date().toISOString()}
+function esc(v){return String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function dateBR(v){if(!v)return '—'; const d=new Date(v.length===10?v+'T12:00:00':v); return isNaN(d)?esc(v):d.toLocaleDateString('pt-BR')}
+function dateTimeBR(v){if(!v)return '—'; const d=new Date(v); return isNaN(d)?esc(v):d.toLocaleString('pt-BR')}
+function loadState(){
+  try{const raw=localStorage.getItem(STORAGE_KEY); if(raw){const s=JSON.parse(raw); return {users:[],plans:[],leads:[],sales:[],session:null,...s};}}catch(e){}
+  return {users:[],plans:[],leads:[],sales:[],session:null};
+}
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
+function currentUser(){return state.users.find(u=>u.id===state.session?.userId && u.active!==false) || null}
+function isAdmin(){return currentUser()?.role==='admin'}
+function isBackoffice(){return ['admin','backoffice'].includes(currentUser()?.role)}
+function sellerName(id){return state.users.find(u=>u.id===id)?.name || '—'}
+async function hashPassword(password,salt){
+  const data=new TextEncoder().encode(salt+':'+password);
+  const digest=await crypto.subtle.digest('SHA-256',data);
+  return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function makeSalt(){const a=new Uint8Array(16);crypto.getRandomValues(a);return [...a].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function createUser({name,username,password,role='vendedor',mustChangePassword=false}){
+  const salt=makeSalt();
+  const user={id:uid(),name,username:username.trim().toLowerCase(),salt,passwordHash:await hashPassword(password,salt),role,active:true,mustChangePassword,createdAt:nowISO(),lastAccess:null};
+  state.users.push(user); save(); return user;
+}
+async function ensureDefaultAdmin(){
+  if(state.users.length===0){
+    await createUser({name:'Administrador',username:'admin',password:'admin123',role:'admin',mustChangePassword:true});
+  }
+}
+function noticeHTML(){
+  return `<div class="notice"><strong>Versão GitHub Pages:</strong> os dados ficam salvos <strong>neste navegador</strong> e não são compartilhados entre vendedor, backoffice e admin. Não use dados reais de clientes em repositório público.</div>`;
+}
+function render(){
+  const user=currentUser();
+  if(!user) return renderAuth();
+  if(user.mustChangePassword) return renderChangePassword(true);
+  const titles={painel:'Painel',leads:'Leads',vendas:'Vendas',agenda:'Agenda de instalações',planos:'Planos',equipe:'Equipe e usuários'};
+  document.getElementById('app').innerHTML=`
+    <header class="top">
+      <div><div class="logo">CRM <span>Internet</span></div><div class="muted small">${esc(user.name)} · ${ROLES[user.role]}</div></div>
+      <div class="row"><button class="btn" onclick="showChangePassword()">Trocar senha</button><button class="btn" onclick="logout()">Sair</button></div>
     </header>
-
-    <main>
-      <section id="recursos">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>Feito pra rotina de quem vira a noite</h2>
-            <p>Nada de aplicativo genérico. Cada recurso nasceu do plantão de verdade: 18h às 6h, dia sim, dia não.</p>
-          </div>
-
-          <div class="feature">
-            <span class="num">01</span>
-            <h3>Ponto sem esquecer</h3>
-            <p>O horário do seu ponto sempre à vista, do jeito que você configurar — pra nunca perder os minutos que viram dinheiro no fim do mês.</p>
-          </div>
-          <div class="feature">
-            <span class="num">02</span>
-            <h3>Dobras sob controle</h3>
-            <p>Marca a dobra na folga e já sabe quanto entra e em qual sexta o pagamento cai. Sem depender da memória depois de 12 horas de plantão.</p>
-          </div>
-          <div class="feature">
-            <span class="num">03</span>
-            <h3>Escala 12x36 clara</h3>
-            <p>Plantão e folga marcados no calendário, nos dias pares ou ímpares, em qualquer mês. Dá pra planejar a vida — e decidir onde a dobra vale a pena.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="turno">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>Configure do seu jeito</h2>
-            <p>Cada posto tem seu horário. Ajusta aqui que o relógio, a escala e as contas acompanham na hora. Os ajustes valem enquanto a página estiver aberta.</p>
-          </div>
-
-          <div class="settings">
-            <div class="set-field wide">
-              <label for="cfg-nome">Seu nome (opcional)</label>
-              <input type="text" id="cfg-nome" placeholder="Ex.: Carlos" autocomplete="off" maxlength="30" />
-            </div>
-            <div class="set-field">
-              <label for="cfg-inicio">Início do plantão</label>
-              <input type="time" id="cfg-inicio" value="18:00" />
-            </div>
-            <div class="set-field">
-              <label for="cfg-fim">Fim do plantão</label>
-              <input type="time" id="cfg-fim" value="06:00" />
-            </div>
-            <div class="set-field">
-              <label for="cfg-ponto-entrada">Ponto de entrada</label>
-              <input type="time" id="cfg-ponto-entrada" value="17:45" />
-            </div>
-            <div class="set-field">
-              <label for="cfg-ponto-saida">Ponto de saída</label>
-              <input type="time" id="cfg-ponto-saida" value="06:15" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="calc-section" id="dobras">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>Quanto suas dobras rendem?</h2>
-            <p>Usa os botões ou marca as dobras direto nas folgas do calendário, aqui embaixo. O total e a previsão de pagamento acompanham.</p>
-          </div>
-
-          <div class="calc-grid">
-            <div>
-              <div class="field">
-                <label id="qtd-label">Quantidade de dobras no mês</label>
-                <div class="stepper" role="group" aria-labelledby="qtd-label">
-                  <button type="button" id="menos" aria-label="Diminuir dobras">−</button>
-                  <span class="qtd" id="qtd">0</span>
-                  <button type="button" id="mais" aria-label="Aumentar dobras">+</button>
-                  <span class="qtd-label" id="qtd-label-2">dobras</span>
-                </div>
-                <input type="range" id="qtd-range" min="0" max="16" step="1" value="0" aria-label="Quantidade de dobras" />
-              </div>
-
-              <div class="field">
-                <label for="valor">Valor de cada dobra</label>
-                <div class="money-input">
-                  <span>R$</span>
-                  <input type="number" id="valor" value="280" min="0" step="10" inputmode="decimal" />
-                </div>
-              </div>
-            </div>
-
-            <div class="total-card">
-              <p class="t-label">Você recebe pelas dobras</p>
-              <span class="t-value" id="total" aria-live="polite">R$ 0</span>
-              <p class="t-detail" id="total-detail"></p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="escala">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>Sua escala do mês</h2>
-            <p>Plantões marcados automaticamente na escala 12x36. Trabalha nos dias ímpares ou pares? E toca numa folga pra marcar dobra.</p>
-          </div>
-
-          <div class="cal-head">
-            <div class="cal-nav">
-              <button type="button" id="mes-anterior" aria-label="Mês anterior">‹</button>
-              <h3 id="cal-title">—</h3>
-              <button type="button" id="mes-proximo" aria-label="Próximo mês">›</button>
-              <button type="button" id="mes-hoje" class="hoje-btn">Hoje</button>
-            </div>
-            <div class="toggle" role="group" aria-label="Paridade dos plantões">
-              <button type="button" id="par-impar" aria-pressed="true">Dias ímpares</button>
-              <button type="button" id="par-par" aria-pressed="false">Dias pares</button>
-            </div>
-          </div>
-
-          <div class="cal" id="cal" aria-label="Calendário de plantões do mês"></div>
-
-          <div class="cal-legend">
-            <span><span class="sw sw-plantao"></span><span id="legend-plantao">Plantão 18h–06h</span></span>
-            <span><span class="sw sw-folga"></span>Folga</span>
-            <span><span class="sw sw-dobra"></span>Dobra marcada</span>
-            <span><span class="sw sw-hoje"></span>Hoje</span>
-            <span class="mono" id="cal-count"></span>
-          </div>
-          <p class="cal-hint">Toque numa folga para marcar ou desmarcar a dobra daquele dia.</p>
-
-          <div class="pay" id="pay-list" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <section class="final">
-        <div class="wrap">
-          <h2>Quem cuida da cidade à noite merece descansar de dia.</h2>
-          <p>Deixa a conta, a escala e o ponto com o Madrugada. Você só faz o que já faz bem: o plantão.</p>
-          <a class="btn" href="#dobras">Começar pela calculadora</a>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="wrap foot-inner">
-        <span><strong>Madrugada</strong> — pra quem trabalha enquanto a cidade dorme.</span>
-        <span>Feito para vigilantes e trabalhadores noturnos.</span>
+    ${noticeHTML()}
+    <nav class="nav" style="margin-top:16px">${Object.entries(titles).map(([k,v])=>`<button class="btn ${view===k?'active':''}" onclick="go('${k}')">${v}</button>`).join('')}</nav>
+    <section id="content"></section>`;
+  ({painel:renderDashboard,leads:renderLeads,vendas:renderSales,agenda:renderAgenda,planos:renderPlans,equipe:renderTeam}[view]||renderDashboard)();
+}
+function go(next){view=next;selectedSaleId=null;render()}
+function logout(){state.session=null;save();render()}
+function renderAuth(){
+  document.getElementById('app').innerHTML=`
+  <section class="auth">
+    <div class="logo" style="text-align:center;margin-bottom:18px">CRM <span>Internet</span></div>
+    <div class="card">
+      <h1>${authMode==='login'?'Fazer login':'Criar cadastro'}</h1>
+      <p class="muted">${authMode==='login'?'Entre para acompanhar leads, vendas e instalações.':'Cadastro público entra como vendedor. Admin e backoffice são definidos pelo admin.'}</p>
+      <div class="tabs">
+        <button class="btn ${authMode==='login'?'primary':''}" onclick="authMode='login';render()">Fazer login</button>
+        <button class="btn ${authMode==='cadastro'?'primary':''}" onclick="authMode='cadastro';render()">Criar cadastro</button>
       </div>
-    </footer>
-
-    <script>
-      (function () {
-        "use strict";
-        var fmtBRL = new Intl.NumberFormat("pt-BR", {
-          style: "currency", currency: "BRL", maximumFractionDigits: 0
-        });
-
-        /* ---------- stars ---------- */
-        var starsBox = document.getElementById("stars");
-        var seed = 42;
-        function rand() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
-        for (var i = 0; i < 90; i++) {
-          var s = document.createElement("span");
-          s.className = "star";
-          var size = rand() * 2 + 1;
-          s.style.width = size + "px";
-          s.style.height = size + "px";
-          s.style.left = rand() * 100 + "%";
-          s.style.top = rand() * 62 + "%";
-          s.style.animationDelay = (rand() * 3.2) + "s";
-          starsBox.appendChild(s);
-        }
-
-        /* ---------- skyline ---------- */
-        var svg = document.getElementById("skyline");
-        var NS = "http://www.w3.org/2000/svg";
-        function buildings(fill, baseY, minH, maxH, seedStart) {
-          seed = seedStart;
-          var x = -10;
-          while (x < 1450) {
-            var w = 46 + rand() * 70;
-            var h = minH + rand() * (maxH - minH);
-            var r = document.createElementNS(NS, "rect");
-            r.setAttribute("x", x); r.setAttribute("y", baseY - h);
-            r.setAttribute("width", w); r.setAttribute("height", h);
-            r.setAttribute("fill", fill);
-            svg.appendChild(r);
-            // lit windows
-            for (var wy = baseY - h + 10; wy < baseY - 12; wy += 15) {
-              for (var wx = x + 8; wx < x + w - 10; wx += 15) {
-                if (rand() > 0.42) continue;
-                var win = document.createElementNS(NS, "rect");
-                win.setAttribute("x", wx); win.setAttribute("y", wy);
-                win.setAttribute("width", 6); win.setAttribute("height", 8);
-                win.setAttribute("fill", "var(--window)");
-                win.setAttribute("opacity", (0.35 + rand() * 0.65).toFixed(2));
-                svg.appendChild(win);
-              }
-            }
-            x += w + 4 + rand() * 14;
-          }
-        }
-        buildings("var(--building-far)", 112, 34, 86, 7);
-        buildings("var(--building)", 112, 18, 58, 99);
-
-        /* ---------- estado compartilhado ---------- */
-        var cfg = { nome: "", inicio: "18:00", fim: "06:00", pontoEntrada: "17:45", pontoSaida: "06:15" };
-        var parity = 1; // 1 = plantão nos dias ímpares, 0 = nos pares
-        var marks = {}; // "AAAA-MM-DD" -> true (dobras marcadas)
-        var view = new Date(); view.setDate(1); // mês exibido no calendário
-        var meses = ["janeiro","fevereiro","março","abril","maio","junho","julho",
-                     "agosto","setembro","outubro","novembro","dezembro"];
-        var dows = ["dom","seg","ter","qua","qui","sex","sáb"];
-
-        function pad(n) { return (n < 10 ? "0" : "") + n; }
-        function keyOf(y, m, d) { return y + "-" + pad(m + 1) + "-" + pad(d); }
-        function isPlantaoDay(d) { return (d % 2) === parity; }
-        function daysInView() { return new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate(); }
-        function folgasInView() {
-          var n = 0;
-          for (var d = 1; d <= daysInView(); d++) if (!isPlantaoDay(d)) n++;
-          return n;
-        }
-        function markedDaysInView() {
-          var out = [];
-          for (var d = 1; d <= daysInView(); d++) {
-            if (marks[keyOf(view.getFullYear(), view.getMonth(), d)]) out.push(d);
-          }
-          return out;
-        }
-        function fmtHour(t) {
-          var parts = t.split(":");
-          return parts[0] + "h" + (parts[1] && parts[1] !== "00" ? parts[1] : "");
-        }
-        function fmtDur(ms) {
-          var mins = Math.max(0, Math.round(ms / 60000));
-          var d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
-          if (d > 0) return d + (d === 1 ? " dia" : " dias") + (h ? " e " + h + "h" : "");
-          if (h === 0) return m + " min";
-          return h + "h" + (m ? " " + pad(m) + "min" : "");
-        }
-        // Dobra trabalhada numa semana (seg–dom) é paga na sexta da semana seguinte.
-        function payDateFor(date) {
-          var dow = (date.getDay() + 6) % 7; // 0 = segunda
-          var monday = new Date(date.getFullYear(), date.getMonth(), date.getDate() - dow);
-          return new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 11);
-        }
-        function payGroups() {
-          var groups = [], byKey = {};
-          markedDaysInView().forEach(function (d) {
-            var date = new Date(view.getFullYear(), view.getMonth(), d);
-            var pay = payDateFor(date);
-            var k = keyOf(pay.getFullYear(), pay.getMonth(), pay.getDate());
-            if (!byKey[k]) { byKey[k] = { pay: pay, days: [] }; groups.push(byKey[k]); }
-            byKey[k].days.push(d);
-          });
-          return groups;
-        }
-
-        /* ---------- relógio + status do plantão ---------- */
-        var clockEl = document.getElementById("clock");
-        var greetEl = document.getElementById("greet");
-        var statusEl = document.getElementById("status-text");
-        var noteEl = document.getElementById("hero-note");
-
-        function atTime(base, t) {
-          var parts = t.split(":");
-          return new Date(base.getFullYear(), base.getMonth(), base.getDate(),
-                          parseInt(parts[0], 10) || 0, parseInt(parts[1], 10) || 0, 0, 0);
-        }
-        function shiftDurationMs() {
-          var a = cfg.inicio.split(":"), b = cfg.fim.split(":");
-          var mins = ((parseInt(b[0], 10) * 60 + parseInt(b[1], 10)) -
-                      (parseInt(a[0], 10) * 60 + parseInt(a[1], 10)) + 1440) % 1440;
-          return (mins === 0 ? 720 : mins) * 60000;
-        }
-        function tick() {
-          var now = new Date();
-          clockEl.textContent = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
-          var h = now.getHours();
-          var greet = h >= 18 ? "Boa noite" : h < 5 ? "Boa madrugada" :
-                      h < 12 ? "Bom dia" : "Boa tarde";
-          greetEl.textContent = cfg.nome ? greet + ", " + cfg.nome : greet;
-
-          var dur = shiftDurationMs(), current = null, next = null;
-          for (var off = -1; off <= 10 && !next; off++) {
-            var base = new Date(now.getFullYear(), now.getMonth(), now.getDate() + off);
-            if (!isPlantaoDay(base.getDate())) continue;
-            var start = atTime(base, cfg.inicio);
-            var end = new Date(start.getTime() + dur);
-            if (start <= now && now < end) current = { start: start, end: end };
-            else if (start > now) next = { start: start, end: end };
-          }
-          var agora = "Agora são <span class='mono'>" + pad(h) + ":" + pad(now.getMinutes()) + "</span> — ";
-          if (current) {
-            statusEl.textContent = "Em plantão · faltam " + fmtDur(current.end - now);
-            noteEl.innerHTML = agora + "faltam <span class='mono'>" + fmtDur(current.end - now) +
-              "</span> pro fim do plantão. Ponto de saída às <span class='mono'>" + cfg.pontoSaida + "</span>.";
-          } else if (next) {
-            var sameDay = next.start.getDate() === now.getDate() &&
-                          next.start.getMonth() === now.getMonth();
-            statusEl.textContent = sameDay
-              ? "Plantão hoje às " + cfg.inicio
-              : "Folga · próximo plantão " + dows[next.start.getDay()] + ", " +
-                pad(next.start.getDate()) + "/" + pad(next.start.getMonth() + 1);
-            noteEl.innerHTML = agora + "o próximo plantão começa em <span class='mono'>" +
-              fmtDur(next.start - now) + "</span> (" + dows[next.start.getDay()] + ", " +
-              pad(next.start.getDate()) + "/" + pad(next.start.getMonth() + 1) +
-              " às <span class='mono'>" + cfg.inicio + "</span>). Ponto de entrada às <span class='mono'>" +
-              cfg.pontoEntrada + "</span>.";
-          }
-        }
-
-        /* ---------- calculadora de dobras ---------- */
-        var qtdEl = document.getElementById("qtd");
-        var rangeEl = document.getElementById("qtd-range");
-        var valorEl = document.getElementById("valor");
-        var totalEl = document.getElementById("total");
-        var detailEl = document.getElementById("total-detail");
-        var phoneQtd = document.getElementById("phone-qtd");
-        var phoneTotal = document.getElementById("phone-total");
-        var payListEl = document.getElementById("pay-list");
-
-        function renderPay(valor) {
-          var groups = payGroups();
-          if (!groups.length) {
-            payListEl.innerHTML = "<h4>Previsão de pagamento</h4>" +
-              "<p class='pay-empty'>Nenhuma dobra marcada em " + meses[view.getMonth()] +
-              ". Marca uma folga aí em cima que a data do pagamento aparece aqui.</p>";
-            return;
-          }
-          var html = "<h4>Previsão de pagamento</h4>";
-          groups.forEach(function (g) {
-            html += "<div class='pay-row'><span class='when'>sex, " +
-              pad(g.pay.getDate()) + "/" + pad(g.pay.getMonth() + 1) + "</span>" +
-              "<span class='what'>" + g.days.length + (g.days.length === 1 ? " dobra" : " dobras") +
-              " (dia" + (g.days.length === 1 ? " " : "s ") + g.days.join(", ") + ") · " +
-              "<span class='mono'>" + fmtBRL.format(g.days.length * valor) + "</span></span></div>";
-          });
-          payListEl.innerHTML = html;
-        }
-
-        function renderCalc() {
-          var qtd = markedDaysInView().length;
-          var valor = parseFloat(valorEl.value) || 0;
-          var total = qtd * valor;
-          qtdEl.textContent = qtd;
-          rangeEl.max = folgasInView();
-          rangeEl.value = qtd;
-          document.getElementById("qtd-label").textContent =
-            "Quantidade de dobras em " + meses[view.getMonth()];
-          document.getElementById("qtd-label-2").textContent = qtd === 1 ? "dobra" : "dobras";
-          totalEl.textContent = fmtBRL.format(total);
-          phoneQtd.textContent = qtd;
-          phoneTotal.textContent = fmtBRL.format(total);
-          if (qtd === 0) {
-            detailEl.textContent = "Nenhuma dobra marcada em " + meses[view.getMonth()] +
-              ". Descanso também é investimento — ou toca numa folga do calendário.";
-          } else {
-            var groups = payGroups();
-            detailEl.innerHTML = "<span class='mono'>" + qtd + "</span> " +
-              (qtd === 1 ? "dobra" : "dobras") + " × <span class='mono'>" +
-              fmtBRL.format(valor) + "</span> em " + meses[view.getMonth()] +
-              " · primeiro pagamento na sexta, <span class='mono'>" +
-              pad(groups[0].pay.getDate()) + "/" + pad(groups[0].pay.getMonth() + 1) + "</span>.";
-          }
-          totalEl.classList.remove("bump");
-          void totalEl.offsetWidth;
-          totalEl.classList.add("bump");
-          renderPay(valor);
-        }
-
-        function setQtd(n) {
-          n = Math.max(0, Math.min(folgasInView(), n));
-          var now = new Date();
-          var isCurrentMonth = view.getFullYear() === now.getFullYear() &&
-                               view.getMonth() === now.getMonth();
-          while (markedDaysInView().length < n) {
-            var candidates = [];
-            for (var d = 1; d <= daysInView(); d++) {
-              if (!isPlantaoDay(d) &&
-                  !marks[keyOf(view.getFullYear(), view.getMonth(), d)]) candidates.push(d);
-            }
-            if (!candidates.length) break;
-            candidates.sort(function (a, b) {
-              var pa = isCurrentMonth && a < now.getDate() ? 1 : 0;
-              var pb = isCurrentMonth && b < now.getDate() ? 1 : 0;
-              return pa - pb || a - b;
-            });
-            marks[keyOf(view.getFullYear(), view.getMonth(), candidates[0])] = true;
-          }
-          while (markedDaysInView().length > n) {
-            var marked = markedDaysInView();
-            delete marks[keyOf(view.getFullYear(), view.getMonth(), marked[marked.length - 1])];
-          }
-          renderCal();
-          renderCalc();
-        }
-        document.getElementById("mais").addEventListener("click", function () {
-          setQtd(markedDaysInView().length + 1);
-        });
-        document.getElementById("menos").addEventListener("click", function () {
-          setQtd(markedDaysInView().length - 1);
-        });
-        rangeEl.addEventListener("input", function () {
-          setQtd(parseInt(rangeEl.value, 10) || 0);
-        });
-        valorEl.addEventListener("input", renderCalc);
-
-        /* ---------- calendário 12x36 ---------- */
-        var calEl = document.getElementById("cal");
-        var calTitle = document.getElementById("cal-title");
-        var calCount = document.getElementById("cal-count");
-        var btnImpar = document.getElementById("par-impar");
-        var btnPar = document.getElementById("par-par");
-
-        function renderCal() {
-          var now = new Date();
-          var ano = view.getFullYear(), mes = view.getMonth();
-          var isCurrentMonth = ano === now.getFullYear() && mes === now.getMonth();
-          calTitle.textContent = meses[mes].charAt(0).toUpperCase() + meses[mes].slice(1) + " de " + ano;
-          document.getElementById("legend-plantao").textContent =
-            "Plantão " + fmtHour(cfg.inicio) + "–" + fmtHour(cfg.fim);
-          calEl.innerHTML = "";
-          dows.forEach(function (d) {
-            var el = document.createElement("div");
-            el.className = "dow"; el.textContent = d;
-            calEl.appendChild(el);
-          });
-          var firstDow = new Date(ano, mes, 1).getDay();
-          for (var b = 0; b < firstDow; b++) {
-            var blank = document.createElement("div");
-            blank.className = "day"; blank.setAttribute("aria-hidden", "true");
-            calEl.appendChild(blank);
-          }
-          var plantoes = 0;
-          for (var d = 1; d <= daysInView(); d++) {
-            (function (day) {
-              var plantao = isPlantaoDay(day);
-              var key = keyOf(ano, mes, day);
-              var cell = document.createElement(plantao ? "div" : "button");
-              if (!plantao) cell.type = "button";
-              cell.className = "day" + (plantao ? " plantao" : "") +
-                               (!plantao && marks[key] ? " dobra" : "") +
-                               (isCurrentMonth && day === now.getDate() ? " hoje" : "");
-              cell.innerHTML = "<span>" + day + "</span>" +
-                (plantao
-                  ? "<span class='tag'>" + fmtHour(cfg.inicio) + "–" + fmtHour(cfg.fim) + "</span>"
-                  : marks[key]
-                    ? "<span class='tag'>dobra</span>"
-                    : "<span class='tag'>folga</span>");
-              if (plantao) {
-                cell.setAttribute("aria-label", "Dia " + day + ", plantão");
-                plantoes++;
-              } else {
-                cell.setAttribute("aria-pressed", marks[key] ? "true" : "false");
-                cell.setAttribute("aria-label", "Dia " + day + ", folga" +
-                  (marks[key] ? " com dobra marcada" : "") + ". Toque para " +
-                  (marks[key] ? "desmarcar" : "marcar") + " a dobra.");
-                cell.addEventListener("click", function () {
-                  if (marks[key]) delete marks[key]; else marks[key] = true;
-                  renderCal();
-                  renderCalc();
-                });
-              }
-              calEl.appendChild(cell);
-            })(d);
-          }
-          var dobras = markedDaysInView().length;
-          calCount.textContent = plantoes + " plantões · " + dobras +
-            (dobras === 1 ? " dobra" : " dobras");
-          btnImpar.setAttribute("aria-pressed", parity === 1 ? "true" : "false");
-          btnPar.setAttribute("aria-pressed", parity === 0 ? "true" : "false");
-        }
-
-        function setParity(p) {
-          parity = p;
-          Object.keys(marks).forEach(function (k) {
-            if (isPlantaoDay(parseInt(k.slice(8, 10), 10))) delete marks[k];
-          });
-          renderCal();
-          renderCalc();
-          tick();
-        }
-        btnImpar.addEventListener("click", function () { setParity(1); });
-        btnPar.addEventListener("click", function () { setParity(0); });
-        document.getElementById("mes-anterior").addEventListener("click", function () {
-          view = new Date(view.getFullYear(), view.getMonth() - 1, 1);
-          renderCal(); renderCalc();
-        });
-        document.getElementById("mes-proximo").addEventListener("click", function () {
-          view = new Date(view.getFullYear(), view.getMonth() + 1, 1);
-          renderCal(); renderCalc();
-        });
-        document.getElementById("mes-hoje").addEventListener("click", function () {
-          view = new Date(); view.setDate(1);
-          renderCal(); renderCalc();
-        });
-
-        /* ---------- configurações do turno ---------- */
-        function bindSetting(id, apply) {
-          document.getElementById(id).addEventListener("input", function (e) {
-            apply(e.target.value);
-          });
-        }
-        bindSetting("cfg-nome", function (v) { cfg.nome = v.trim(); tick(); });
-        bindSetting("cfg-inicio", function (v) { if (v) { cfg.inicio = v; tick(); renderCal(); } });
-        bindSetting("cfg-fim", function (v) { if (v) { cfg.fim = v; tick(); renderCal(); } });
-        bindSetting("cfg-ponto-entrada", function (v) {
-          if (v) {
-            cfg.pontoEntrada = v;
-            document.getElementById("phone-ponto-entrada").textContent = v;
-            tick();
-          }
-        });
-        bindSetting("cfg-ponto-saida", function (v) {
-          if (v) {
-            cfg.pontoSaida = v;
-            document.getElementById("phone-ponto-saida").textContent = v;
-            tick();
-          }
-        });
-
-        renderCal();
-        renderCalc();
-        tick();
-        setInterval(tick, 1000);
-      })();
-    </script>
-  </body>
+      ${authMode==='login' ? `
+      <form onsubmit="login(event)">
+        <label>Usuário<input name="username" autocomplete="username" required placeholder="admin"></label>
+        <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn primary">Entrar</button>
+        <p class="small muted">Primeiro acesso padrão: usuário <strong>admin</strong>, senha <strong>admin123</strong>. A troca é obrigatória ao entrar.</p>
+      </form>` : `
+      <form onsubmit="signup(event)">
+        <label>Nome<input name="name" autocomplete="name" required></label>
+        <label>Usuário<input name="username" autocomplete="username" required></label>
+        <label>Senha<input name="password" type="password" autocomplete="new-password" minlength="6" required></label>
+        <button class="btn primary">Criar cadastro de vendedor</button>
+      </form>`}
+      <div style="margin-top:16px">${noticeHTML()}</div>
+    </div>
+  </section>`;
+}
+async function login(event){
+  event.preventDefault(); const f=new FormData(event.target);
+  const username=String(f.get('username')).trim().toLowerCase(); const password=String(f.get('password'));
+  const user=state.users.find(u=>u.username===username && u.active!==false);
+  if(!user || await hashPassword(password,user.salt)!==user.passwordHash) return alert('Usuário ou senha inválidos.');
+  user.lastAccess=nowISO(); state.session={userId:user.id,createdAt:nowISO()}; save(); render();
+}
+async function signup(event){
+  event.preventDefault(); const f=new FormData(event.target);
+  const username=String(f.get('username')).trim().toLowerCase();
+  if(state.users.some(u=>u.username===username)) return alert('Esse usuário já existe.');
+  const user=await createUser({name:String(f.get('name')).trim(),username,password:String(f.get('password')),role:'vendedor'});
+  state.session={userId:user.id,createdAt:nowISO()}; save(); render();
+}
+function renderChangePassword(forced=false){
+  document.getElementById('app').innerHTML=`<section class="auth"><div class="card">
+    <h1>${forced?'Troque a senha padrão':'Trocar senha'}</h1>
+    <p class="muted">${forced?'Por segurança, defina uma nova senha antes de continuar.':'Defina uma nova senha para o seu usuário.'}</p>
+    <form onsubmit="changePassword(event)">
+      <label>Nova senha<input name="password" type="password" minlength="6" autocomplete="new-password" required></label>
+      <label>Confirmar nova senha<input name="confirm" type="password" minlength="6" autocomplete="new-password" required></label>
+      <button class="btn primary">Salvar nova senha</button>
+      ${forced?'':'<button type="button" class="btn" onclick="render()">Cancelar</button>'}
+    </form></div></section>`;
+}
+function showChangePassword(){renderChangePassword(false)}
+async function changePassword(event){
+  event.preventDefault(); const f=new FormData(event.target); const password=String(f.get('password'));
+  if(password!==String(f.get('confirm'))) return alert('As senhas não conferem.');
+  const user=currentUser(); user.salt=makeSalt(); user.passwordHash=await hashPassword(password,user.salt); user.mustChangePassword=false; save(); render();
+}
+function visibleLeads(){const u=currentUser(); return u.role==='vendedor'?state.leads.filter(l=>l.sellerId===u.id):state.leads}
+function visibleSales(){const u=currentUser(); return u.role==='vendedor'?state.sales.filter(s=>s.sellerId===u.id):state.sales}
+function activePlans(){return state.plans.filter(p=>p.active!==false)}
+function statusPill(status){
+  const cls=['Aprovada','Instalada','Convertido'].includes(status)?'ok':(['Reprovada','Cancelada','Estorno','Sem cobertura','Perdido'].includes(status)?'bad':'warn');
+  return `<span class="pill ${cls}">${esc(status)}</span>`;
+}
+function renderDashboard(){
+  const sales=visibleSales(); const leads=visibleLeads(); const now=new Date();
+  const monthSales=sales.filter(s=>{const d=new Date(s.createdAt);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()});
+  const installed=monthSales.filter(s=>s.status==='Instalada').length;
+  const commission=monthSales.filter(s=>!['Reprovada','Cancelada','Estorno'].includes(s.status)).reduce((sum,s)=>sum+Number(s.commission||0),0);
+  const funnel=STATUSES.map(status=>[status,sales.filter(s=>s.status===status).length]).filter(([,n])=>n>0);
+  const max=Math.max(1,...funnel.map(([,n])=>n));
+  const ranking={};
+  sales.filter(s=>!['Reprovada','Cancelada','Estorno'].includes(s.status)).forEach(s=>{
+    ranking[s.sellerId] ||= {name:sellerName(s.sellerId),sales:0,installed:0,commission:0};
+    ranking[s.sellerId].sales++; ranking[s.sellerId].commission+=Number(s.commission||0);
+    if(s.status==='Instalada') ranking[s.sellerId].installed++;
+  });
+  const rank=Object.values(ranking).sort((a,b)=>b.commission-a.commission);
+  document.getElementById('content').innerHTML=`
+    <div class="grid grid4">
+      <div class="card"><div class="muted small">Leads</div><div class="metric">${leads.length}</div></div>
+      <div class="card"><div class="muted small">Vendas no mês</div><div class="metric">${monthSales.length}</div></div>
+      <div class="card"><div class="muted small">Instaladas no mês</div><div class="metric">${installed}</div></div>
+      <div class="card"><div class="muted small">Comissão do mês</div><div class="metric" style="font-size:26px">${money(commission)}</div></div>
+    </div>
+    <div class="grid grid2" style="margin-top:16px">
+      <div class="card"><h2>Funil de vendas</h2>${funnel.length?funnel.map(([s,n])=>`<div style="margin:12px 0"><div class="row between"><span>${esc(s)}</span><strong>${n}</strong></div><div class="bar"><i style="width:${n/max*100}%"></i></div></div>`).join(''):'<p class="muted">Nenhuma venda ainda.</p>'}</div>
+      <div class="card"><h2>Ranking de vendedores</h2>${rank.length?`<div class="list">${rank.map((r,i)=>`<div class="item row between"><div><strong>${i+1}. ${esc(r.name)}</strong><div class="small muted">${r.sales} venda(s) · ${r.installed} instalada(s)</div></div><strong>${money(r.commission)}</strong></div>`).join('')}</div>`:'<p class="muted">Sem vendas para ranquear.</p>'}</div>
+    </div>`;
+}
+function renderLeads(){
+  const q=leadSearch.trim().toLowerCase();
+  const leads=visibleLeads().filter(l=>!q||[l.name,l.phone,l.city,l.neighborhood,l.status].join(' ').toLowerCase().includes(q));
+  const editing=state.leads.find(l=>l.id===editingLeadId);
+  document.getElementById('content').innerHTML=`
+  <div class="grid grid2">
+    <div class="card"><h2>${editing?'Editar lead':'Novo lead'}</h2>
+      <form onsubmit="saveLead(event)">
+        <label>Nome<input name="name" required value="${esc(editing?.name||'')}"></label>
+        <label>Telefone / WhatsApp<input name="phone" required value="${esc(editing?.phone||'')}" placeholder="62999999999"></label>
+        <div class="grid grid2"><label>Cidade<input name="city" value="${esc(editing?.city||'')}"></label><label>Bairro<input name="neighborhood" value="${esc(editing?.neighborhood||'')}"></label></div>
+        <label>Plano de interesse<select name="planId"><option value="">Selecionar plano</option>${activePlans().map(p=>`<option value="${p.id}" ${editing?.planId===p.id?'selected':''}>${esc(p.name)} · ${money(p.price)}</option>`).join('')}</select></label>
+        <label>Status<select name="status">${LEAD_STATUSES.map(s=>`<option ${editing?.status===s?'selected':''}>${s}</option>`).join('')}</select></label>
+        <label>Próximo contato<input name="nextContact" type="date" value="${esc(editing?.nextContact||'')}"></label>
+        <label>Observação<textarea name="notes" rows="3">${esc(editing?.notes||'')}</textarea></label>
+        <div class="row"><button class="btn primary">${editing?'Salvar lead':'Cadastrar lead'}</button>${editing?'<button type="button" class="btn" onclick="editingLeadId=null;render()">Cancelar</button>':''}</div>
+      </form>
+    </div>
+    <div class="card"><div class="row between"><h2>Leads</h2><span class="pill">${leads.length}</span></div>
+      <input placeholder="Buscar por nome, telefone, cidade ou bairro" value="${esc(leadSearch)}" oninput="leadSearch=this.value;renderLeadsListOnly()" id="leadSearch">
+      <div id="leadList" style="margin-top:14px">${leadListHTML(leads)}</div>
+    </div>
+  </div>`;
+}
+function renderLeadsListOnly(){
+  const q=leadSearch.trim().toLowerCase();
+  const leads=visibleLeads().filter(l=>!q||[l.name,l.phone,l.city,l.neighborhood,l.status].join(' ').toLowerCase().includes(q));
+  const el=document.getElementById('leadList'); if(el) el.innerHTML=leadListHTML(leads);
+}
+function leadListHTML(leads){
+  if(!leads.length) return '<p class="muted">Nenhum lead encontrado.</p>';
+  return `<div class="list">${leads.slice().reverse().map(l=>{
+    const plan=state.plans.find(p=>p.id===l.planId); const digits=String(l.phone||'').replace(/\D/g,'');
+    return `<div class="item"><div class="row between"><strong>${esc(l.name)}</strong>${statusPill(l.status)}</div>
+      <div class="small muted">${esc(l.phone)} · ${esc(l.city||'—')} ${l.neighborhood?'· '+esc(l.neighborhood):''}</div>
+      <div class="small">${plan?esc(plan.name)+' · '+money(plan.price):'Sem plano selecionado'} · Vendedor: ${esc(sellerName(l.sellerId))}</div>
+      ${l.nextContact?`<div class="small muted">Próximo contato: ${dateBR(l.nextContact)}</div>`:''}
+      ${l.notes?`<p class="small">${esc(l.notes)}</p>`:''}
+      <div class="row" style="margin-top:10px">
+        ${digits?`<a class="btn smallbtn" target="_blank" rel="noopener" href="https://wa.me/${digits.startsWith('55')?digits:'55'+digits}">WhatsApp</a>`:''}
+        <button class="btn smallbtn" onclick="editingLeadId='${l.id}';render()">Editar</button>
+        <button class="btn smallbtn" onclick="startSaleFromLead('${l.id}')">Lançar venda</button>
+      </div></div>`}).join('')}</div>`;
+}
+function saveLead(event){
+  event.preventDefault(); const f=new FormData(event.target); const user=currentUser();
+  const data={name:String(f.get('name')).trim(),phone:String(f.get('phone')).trim(),city:String(f.get('city')).trim(),neighborhood:String(f.get('neighborhood')).trim(),planId:String(f.get('planId')||''),status:String(f.get('status')),nextContact:String(f.get('nextContact')||''),notes:String(f.get('notes')).trim()};
+  if(editingLeadId){Object.assign(state.leads.find(l=>l.id===editingLeadId),data,{updatedAt:nowISO()}); editingLeadId=null;}
+  else state.leads.push({id:uid(),...data,sellerId:user.id,createdAt:nowISO()});
+  save(); render();
+}
+let saleLeadPrefill=null;
+function startSaleFromLead(id){saleLeadPrefill=id;view='vendas';render()}
+function renderSales(){
+  const sales=visibleSales(); const selected=state.sales.find(s=>s.id===selectedSaleId);
+  const prefill=state.leads.find(l=>l.id===saleLeadPrefill);
+  document.getElementById('content').innerHTML=`
+  <div class="grid grid2">
+    <div class="card"><h2>Lançar venda</h2>
+      ${activePlans().length?'':'<div class="notice">Nenhum plano ativo. Peça ao admin para cadastrar planos e preços.</div>'}
+      <form onsubmit="saveSale(event)" style="margin-top:12px">
+        <label>Lead relacionado<select name="leadId" onchange="fillSaleFromLead(this.value)"><option value="">Sem lead</option>${visibleLeads().map(l=>`<option value="${l.id}" ${prefill?.id===l.id?'selected':''}>${esc(l.name)} · ${esc(l.phone)}</option>`).join('')}</select></label>
+        <label>Nome do cliente<input id="saleName" name="name" required value="${esc(prefill?.name||'')}"></label>
+        <label>CPF/CNPJ<input name="document"></label>
+        <label>Telefone<input id="salePhone" name="phone" required value="${esc(prefill?.phone||'')}"></label>
+        <label>Endereço de instalação<input name="address" required></label>
+        <label>Cidade<input id="saleCity" name="city" value="${esc(prefill?.city||'')}"></label>
+        <label>Plano<select id="salePlan" name="planId" required onchange="updateSalePrice()"><option value="">Selecionar plano existente</option>${activePlans().map(p=>`<option value="${p.id}" ${prefill?.planId===p.id?'selected':''}>${esc(p.name)} · ${p.speed} Mbps · ${money(p.price)}</option>`).join('')}</select></label>
+        <div class="item" id="salePriceBox">Selecione um plano para ver preço e comissão automáticos.</div>
+        <label>Forma de pagamento<select name="payment"><option>Boleto</option><option>Pix</option><option>Cartão</option><option>Débito automático</option></select></label>
+        <button class="btn primary" ${activePlans().length?'':'disabled'}>Enviar para auditoria</button>
+      </form>
+    </div>
+    <div class="card"><div class="row between"><h2>Vendas</h2><span class="pill">${sales.length}</span></div>
+      <div class="list" style="margin-top:12px">${sales.length?sales.slice().reverse().map(s=>`
+        <div class="item"><div class="row between"><strong>${esc(s.name)}</strong>${statusPill(s.status)}</div>
+        <div class="small muted">${esc(s.planName)} · ${money(s.price)} · Comissão ${money(s.commission)}</div>
+        <div class="small">Vendedor: ${esc(sellerName(s.sellerId))} · ${dateTimeBR(s.createdAt)}</div>
+        ${s.installDate?`<div class="small">Instalação: ${dateBR(s.installDate)} · ${esc(s.installPeriod||'')}</div>`:''}
+        <button class="btn smallbtn" style="margin-top:10px" onclick="selectedSaleId='${s.id}';render()">Abrir venda</button></div>`).join(''):'<p class="muted">Nenhuma venda ainda.</p>'}</div>
+    </div>
+  </div>
+  ${selected?saleDetailHTML(selected):''}`;
+  saleLeadPrefill=null; updateSalePrice();
+}
+function fillSaleFromLead(id){
+  const lead=state.leads.find(l=>l.id===id); if(!lead)return;
+  document.getElementById('saleName').value=lead.name||''; document.getElementById('salePhone').value=lead.phone||''; document.getElementById('saleCity').value=lead.city||'';
+  if(lead.planId){document.getElementById('salePlan').value=lead.planId;updateSalePrice();}
+}
+function updateSalePrice(){
+  const select=document.getElementById('salePlan'); const box=document.getElementById('salePriceBox'); if(!select||!box)return;
+  const plan=state.plans.find(p=>p.id===select.value);
+  box.innerHTML=plan?`<strong>${esc(plan.name)}</strong><div class="small muted">${plan.speed} Mbps · Mensalidade ${money(plan.price)} · Instalação ${money(plan.installationFee)} · Comissão ${plan.commissionPercent}% (${money(plan.price*plan.commissionPercent/100)})</div>`:'Selecione um plano para ver preço e comissão automáticos.';
+}
+function saveSale(event){
+  event.preventDefault(); const f=new FormData(event.target); const user=currentUser(); const plan=state.plans.find(p=>p.id===f.get('planId'));
+  if(!plan)return alert('Selecione um plano existente.');
+  const sale={id:uid(),leadId:String(f.get('leadId')||''),name:String(f.get('name')).trim(),document:String(f.get('document')).trim(),phone:String(f.get('phone')).trim(),address:String(f.get('address')).trim(),city:String(f.get('city')).trim(),planId:plan.id,planName:plan.name,planSpeed:plan.speed,price:Number(plan.price),installationFee:Number(plan.installationFee||0),commissionPercent:Number(plan.commissionPercent||0),commission:Number(plan.price)*Number(plan.commissionPercent||0)/100,payment:String(f.get('payment')),status:'Aguardando auditoria',sellerId:user.id,installDate:'',installPeriod:'',recording:null,createdAt:nowISO(),history:[{status:'Aguardando auditoria',user:user.name,at:nowISO(),note:'Venda lançada pelo vendedor.'}]};
+  state.sales.push(sale);
+  const lead=state.leads.find(l=>l.id===sale.leadId); if(lead) lead.status='Convertido';
+  selectedSaleId=sale.id; save(); render();
+}
+function saleDetailHTML(s){
+  const canAudit=isBackoffice(); const recordingUrl=recordingUrls.get(s.id);
+  return `<div class="card" style="margin-top:16px"><div class="row between"><h2>${esc(s.name)}</h2>${statusPill(s.status)}</div>
+    <div class="kv">
+      <b>Plano</b><span>${esc(s.planName)} · ${s.planSpeed} Mbps · ${money(s.price)}</span>
+      <b>Comissão</b><span>${money(s.commission)} (${s.commissionPercent}%)</span>
+      <b>Cliente</b><span>${esc(s.phone)} ${s.document?'· '+esc(s.document):''}</span>
+      <b>Endereço</b><span>${esc(s.address)} · ${esc(s.city||'')}</span>
+      <b>Vendedor</b><span>${esc(sellerName(s.sellerId))}</span>
+      <b>Instalação</b><span>${s.installDate?dateBR(s.installDate)+' · '+esc(s.installPeriod):'Não definida pelo backoffice'}</span>
+    </div>
+    ${canAudit?`
+    <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+    <h3>Backoffice / auditoria</h3>
+    <form onsubmit="updateSaleBackoffice(event,'${s.id}')">
+      <div class="grid grid3">
+        <label>Status<select name="status">${STATUSES.map(st=>`<option ${s.status===st?'selected':''}>${st}</option>`).join('')}</select></label>
+        <label>Data de instalação<input name="installDate" type="date" value="${esc(s.installDate||'')}"></label>
+        <label>Período<select name="installPeriod"><option value="">Selecionar</option><option ${s.installPeriod==='Manhã'?'selected':''}>Manhã</option><option ${s.installPeriod==='Tarde'?'selected':''}>Tarde</option></select></label>
+      </div>
+      <label>Observação<textarea name="note" rows="2" placeholder="Ex.: cliente confirmou plano, endereço e vencimento"></textarea></label>
+      <button class="btn primary">Salvar auditoria / agenda</button>
+    </form>
+    <div class="item" style="margin-top:16px">
+      <h3>Gravação da chamada de auditoria</h3>
+      <p class="small muted">Envie mp3, m4a, wav ou ogg até 25 MB. Nesta versão estática, o áudio pode ser ouvido nesta sessão; os metadados ficam salvos, mas o arquivo não é compartilhado entre navegadores.</p>
+      ${s.recording?`<div class="small"><strong>${esc(s.recording.name)}</strong> · ${(s.recording.size/1024/1024).toFixed(2)} MB · enviado por ${esc(s.recording.uploadedBy)} em ${dateTimeBR(s.recording.uploadedAt)}</div>`:''}
+      ${recordingUrl?`<audio controls src="${recordingUrl}"></audio>`:''}
+      <form onsubmit="uploadRecording(event,'${s.id}')" style="margin-top:12px">
+        <input type="file" name="recording" accept=".mp3,.m4a,.wav,.ogg,audio/*" required>
+        <button class="btn">Subir gravação</button>
+      </form>
+    </div>`:`<div class="notice" style="margin-top:16px">Status, data de instalação e gravação de auditoria são definidos pelo backoffice.</div>`}
+    <h3 style="margin-top:20px">Histórico</h3>
+    <div class="history">${(s.history||[]).slice().reverse().map(h=>`<div><strong>${esc(h.status)}</strong><div class="small muted">${esc(h.user)} · ${dateTimeBR(h.at)}</div>${h.note?`<div class="small">${esc(h.note)}</div>`:''}</div>`).join('')}</div>
+  </div>`;
+}
+function updateSaleBackoffice(event,id){
+  event.preventDefault(); if(!isBackoffice())return alert('Somente backoffice ou admin pode auditar.');
+  const f=new FormData(event.target); const sale=state.sales.find(s=>s.id===id); const user=currentUser();
+  sale.status=String(f.get('status')); sale.installDate=String(f.get('installDate')||''); sale.installPeriod=String(f.get('installPeriod')||'');
+  if(sale.installDate && ['Aprovada','OS gerada'].includes(sale.status)) sale.status='Agendada';
+  sale.history ||= []; sale.history.push({status:sale.status,user:user.name,at:nowISO(),note:String(f.get('note')||'').trim()});
+  save(); render();
+}
+function uploadRecording(event,id){
+  event.preventDefault(); if(!isBackoffice())return alert('Somente backoffice ou admin pode subir gravação.');
+  const file=new FormData(event.target).get('recording');
+  if(!file || !file.size)return alert('Selecione um arquivo de áudio.');
+  if(file.size>25*1024*1024)return alert('Arquivo maior que 25 MB.');
+  if(!/\.(mp3|m4a|wav|ogg)$/i.test(file.name))return alert('Formato não aceito. Use mp3, m4a, wav ou ogg.');
+  const sale=state.sales.find(s=>s.id===id); const user=currentUser();
+  const old=recordingUrls.get(id); if(old)URL.revokeObjectURL(old);
+  recordingUrls.set(id,URL.createObjectURL(file));
+  sale.recording={name:file.name,size:file.size,type:file.type,uploadedBy:user.name,uploadedAt:nowISO()};
+  sale.history ||= []; sale.history.push({status:sale.status,user:user.name,at:nowISO(),note:'Gravação da chamada de auditoria anexada: '+file.name});
+  save(); render();
+}
+function renderAgenda(){
+  const items=visibleSales().filter(s=>s.installDate).sort((a,b)=>a.installDate.localeCompare(b.installDate));
+  document.getElementById('content').innerHTML=`<div class="card"><h2>Agenda de instalações</h2>
+  ${items.length?`<div class="list">${items.map(s=>`<div class="item row between"><div><strong>${dateBR(s.installDate)} · ${esc(s.installPeriod||'Período não definido')}</strong><div>${esc(s.name)} · ${esc(s.planName)}</div><div class="small muted">${esc(s.address)} · ${esc(s.city||'')} · Vendedor ${esc(sellerName(s.sellerId))}</div></div>${statusPill(s.status)}</div>`).join('')}</div>`:'<p class="muted">Nenhuma instalação agendada pelo backoffice.</p>'}</div>`;
+}
+function renderPlans(){
+  const editing=state.plans.find(p=>p.id===editingPlanId);
+  document.getElementById('content').innerHTML=`<div class="grid grid2">
+    <div class="card"><h2>${editing?'Editar plano':'Planos e preços'}</h2>
+    ${isAdmin()?`<form onsubmit="savePlan(event)">
+      <label>Nome do plano<input name="name" required value="${esc(editing?.name||'')}" placeholder="Fibra 600 Mega"></label>
+      <div class="grid grid2"><label>Velocidade Mbps<input name="speed" type="number" min="1" required value="${esc(editing?.speed||'')}"></label><label>Preço mensal<input name="price" type="number" min="0" step="0.01" required value="${esc(editing?.price||'')}"></label></div>
+      <div class="grid grid2"><label>Taxa de instalação<input name="installationFee" type="number" min="0" step="0.01" value="${esc(editing?.installationFee||0)}"></label><label>Comissão %<input name="commissionPercent" type="number" min="0" step="0.01" value="${esc(editing?.commissionPercent||0)}"></label></div>
+      <label>Cidade / região<input name="city" value="${esc(editing?.city||'')}" placeholder="Goiânia, Sinop, DF..."></label>
+      <label>Status<select name="active"><option value="true" ${editing?.active!==false?'selected':''}>Ativo</option><option value="false" ${editing?.active===false?'selected':''}>Inativo</option></select></label>
+      <div class="row"><button class="btn primary">${editing?'Salvar plano':'Criar plano'}</button>${editing?'<button type="button" class="btn" onclick="editingPlanId=null;render()">Cancelar</button>':''}</div>
+    </form>`:'<p class="muted">Somente o admin cria e altera planos. Vendedor e backoffice veem os planos ativos para lançar e auditar vendas.</p>'}
+    </div>
+    <div class="card"><h2>Planos cadastrados</h2><div class="list">${state.plans.length?state.plans.map(p=>`
+      <div class="item"><div class="row between"><strong>${esc(p.name)}</strong><span class="pill ${p.active!==false?'ok':'bad'}">${p.active!==false?'Ativo':'Inativo'}</span></div>
+      <div class="small muted">${p.speed} Mbps · ${money(p.price)}/mês · Instalação ${money(p.installationFee)} · Comissão ${p.commissionPercent}% ${p.city?'· '+esc(p.city):''}</div>
+      ${isAdmin()?`<div class="row" style="margin-top:10px"><button class="btn smallbtn" onclick="editingPlanId='${p.id}';render()">Editar</button><button class="btn smallbtn" onclick="togglePlan('${p.id}')">${p.active!==false?'Desativar':'Ativar'}</button></div>`:''}
+      </div>`).join(''):'<p class="muted">Nenhum plano cadastrado.</p>'}</div></div>
+  </div>`;
+}
+function savePlan(event){
+  event.preventDefault(); if(!isAdmin())return alert('Somente admin pode alterar planos.');
+  const f=new FormData(event.target);
+  const data={name:String(f.get('name')).trim(),speed:Number(f.get('speed')),price:Number(f.get('price')),installationFee:Number(f.get('installationFee')||0),commissionPercent:Number(f.get('commissionPercent')||0),city:String(f.get('city')).trim(),active:String(f.get('active'))==='true'};
+  if(editingPlanId){Object.assign(state.plans.find(p=>p.id===editingPlanId),data);editingPlanId=null;}
+  else state.plans.push({id:uid(),...data,createdAt:nowISO()});
+  save(); render();
+}
+function togglePlan(id){const p=state.plans.find(x=>x.id===id); if(p&&isAdmin()){p.active=p.active===false;save();render();}}
+function renderTeam(){
+  document.getElementById('content').innerHTML=`<div class="grid grid2">
+    <div class="card"><h2>Usuários</h2><div class="list">${state.users.map(u=>`
+      <div class="item"><div class="row between"><strong>${esc(u.name)}</strong><span class="pill">${ROLES[u.role]}</span></div>
+      <div class="small muted">@${esc(u.username)} · ${u.active!==false?'Ativo':'Inativo'} · Último acesso ${dateTimeBR(u.lastAccess)}</div>
+      ${isAdmin()&&u.id!==currentUser().id?`<div class="row" style="margin-top:10px">
+        <select onchange="changeUserRole('${u.id}',this.value)" style="width:auto">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${u.role===k?'selected':''}>${v}</option>`).join('')}</select>
+        <button class="btn smallbtn" onclick="toggleUser('${u.id}')">${u.active!==false?'Desativar':'Ativar'}</button>
+      </div>`:''}</div>`).join('')}</div></div>
+    <div class="card"><h2>Criar usuário</h2>
+    ${isAdmin()?`<form onsubmit="adminCreateUser(event)">
+      <label>Nome<input name="name" required></label><label>Usuário<input name="username" required></label>
+      <label>Senha temporária<input name="password" type="password" minlength="6" required></label>
+      <label>Perfil<select name="role"><option value="vendedor">Vendedor</option><option value="backoffice">Backoffice</option><option value="admin">Admin</option></select></label>
+      <button class="btn primary">Criar usuário</button>
+    </form>`:'<p class="muted">Somente o admin gerencia usuários e perfis. Cadastro público sempre entra como vendedor.</p>'}
+    </div></div>`;
+}
+async function adminCreateUser(event){
+  event.preventDefault(); if(!isAdmin())return;
+  const f=new FormData(event.target); const username=String(f.get('username')).trim().toLowerCase();
+  if(state.users.some(u=>u.username===username))return alert('Esse usuário já existe.');
+  await createUser({name:String(f.get('name')).trim(),username,password:String(f.get('password')),role:String(f.get('role')),mustChangePassword:true});
+  render();
+}
+function changeUserRole(id,role){if(!isAdmin())return; const u=state.users.find(x=>x.id===id); if(u){u.role=role;save();render();}}
+function toggleUser(id){if(!isAdmin())return; const u=state.users.find(x=>x.id===id); if(u){u.active=u.active===false;save();render();}}
+ensureDefaultAdmin().then(render);
+</script>
+</body>
 </html>
