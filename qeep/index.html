@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a6e000">
+<title>Qeepzinho</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#d9f2a3;color:#26330a}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;min-height:100vh;background:linear-gradient(#f4ffd6,#e7ffc0);box-shadow:0 0 24px #0003}
+.topbar{display:grid;grid-template-columns:1.5fr repeat(5,1fr);background:linear-gradient(#d8ff4d,#9fe000 55%,#7fc400);border-bottom:3px solid #5d9400;position:sticky;top:0;z-index:5}
+.topbar button{background:linear-gradient(#eaff8a55,#0000 45%,#4d7a0022);border:0;border-right:1px solid #6fa80088;color:#4a0080;font-size:25px;padding:12px 2px;text-shadow:0 1px #fff}
+.topbar button.active{background:linear-gradient(#fff8,#c8ff3d);box-shadow:inset 0 -5px #6a1b9a}
+.logo{font-weight:900;font-style:italic;color:#6a1b9a!important;font-size:25px!important;letter-spacing:-2px;text-shadow:2px 2px #eaff8a!important}
+.badge{background:#d50000;color:#fff;border-radius:999px;font-size:11px;padding:1px 6px;vertical-align:top}
+.titlebar{background:linear-gradient(#c6f542,#9fe000);color:#6a1b9a;font-weight:700;font-size:20px;padding:9px 14px;border-bottom:1px solid #7fc400}
+main{padding:14px}.card{background:#fbfff0;border:1px solid #b7dd72;border-radius:12px;padding:14px;margin:0 0 14px;box-shadow:0 3px 8px #6a8f0022}
+h1,h2,h3{color:#6a1b9a;margin:4px 0 10px}.muted{color:#66784a}.small{font-size:13px}
+label{display:block;font-weight:700;margin:11px 0 5px;color:#40551a}
+input,textarea,select{width:100%;padding:12px;border:2px solid #a8d94e;border-radius:9px;background:#fff}
+.btn{display:inline-block;border:1px solid #5d9400;background:linear-gradient(#eaff8a,#a6e000 55%,#7fc400);color:#26330a;font-weight:800;border-radius:999px;padding:11px 18px;box-shadow:inset 0 2px #fff,0 2px 4px #0003;margin:4px 3px}
+.btn.purple{background:linear-gradient(#d1a6ff,#8e24aa);color:#fff;border-color:#5e1580}.btn.ghost{background:#fff}.btn.danger{background:linear-gradient(#ffb3b3,#e53935);color:#fff}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tabs .btn{margin:0}
+.avatar{width:64px;height:64px;border-radius:8px;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 7px #0004;background:linear-gradient(145deg,#8e24aa,#43a047);color:#fff;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:900;flex:0 0 auto}
+.avatar.sm{width:44px;height:44px;font-size:17px}.row{display:flex;gap:12px;align-items:center}.grow{flex:1}.between{justify-content:space-between}
+.heart{width:230px;height:205px;margin:18px auto;background:radial-gradient(circle at 30% 22%,#d8ff7a,#35b558 38%,#087f2e 75%);clip-path:path('M115 195 C20 125 0 75 28 38 C55 3 105 12 115 48 C125 12 175 3 202 38 C230 75 210 125 115 195 Z');display:flex;align-items:center;justify-content:center;color:#eaff8a;font-size:43px;font-weight:900;transform:rotate(-8deg);text-shadow:2px 3px #04551d;filter:drop-shadow(0 12px 8px #0004)}
+.giftgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.gift{font-size:34px;padding:13px 4px;border-radius:12px;border:1px solid #a8d94e;background:#fff}.gift span{display:block;font-size:13px;font-weight:700}
+.postimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:linear-gradient(135deg,#a6e000,#8e24aa)}
+.placeholder{width:100%;aspect-ratio:4/3;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:70px;background:radial-gradient(circle at 30% 20%,#fff,#c6f542 35%,#43a047)}
+.msg{padding:10px;border-bottom:1px solid #d7eda9}.msg.unread{background:#eaffb8}.chatbox{height:330px;overflow:auto;background:#fff;border:1px solid #b7dd72;border-radius:10px;padding:10px}
+.bubble{background:#eaffb8;border-radius:13px;padding:8px 11px;margin:7px 0;max-width:86%}.bubble.me{margin-left:auto;background:#e1bee7}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{border:1px solid #8bc34a;background:linear-gradient(#fff,#eaffb8);border-radius:14px;padding:18px 10px;font-weight:900;color:#6a1b9a;font-size:17px}.tile b{display:block;font-size:34px}
+.online{width:10px;height:10px;background:#00c853;border-radius:50%;display:inline-block}
+@media(max-width:380px){.logo{font-size:20px!important}.topbar button{font-size:21px}}
+</style>
+</head>
+<body><div class="wrap" id="app"></div>
+<script>
+'use strict';
+const KEY='qeepzinhoV1';
+const ROOMS=['Brasil','Amizade','Goiânia','Sinop','Música'];
+const GIFTS=[['💚','HUGS'],['🌹','Flor'],['💋','Beijo'],['🤗','Abraço'],['⭐','Estrela'],['🎁','Presente']];
+let state=load(), view='home', authMode='login', currentRoom=null, qmsWith=null, profileId=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){return blank()}}
+function blank(){return{users:[],messages:[],posts:[],roomMessages:[],session:null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){alert('Espaço cheio neste navegador.')}}
+function uid(){return Math.random().toString(36).slice(2)+Date.now().toString(36)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function me(){return state.users.find(u=>u.id===state.session)||null}
+function user(id){return state.users.find(u=>u.id===id)}
+function approved(){return state.users.filter(u=>u.status==='aprovado')}
+function fmt(at){return new Date(at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+async function hash(p,salt){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+p));return[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function salt(){const a=new Uint8Array(16);crypto.getRandomValues(a);return[...a].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function makeUser(name,username,password,role,status,city,phrase){const s=salt();const u={id:uid(),name,username,passwordHash:await hash(password,s),salt:s,role,status,city:city||'',phrase:phrase||'',email:'',avatar:'',friends:[],createdAt:Date.now()};state.users.push(u);return u}
+async function seed(){
+ if(state.users.length)return;
+ const admin=await makeUser('Admin','admin','admin123','admin','aprovado','Goiânia','Cuidando da comunidade 💚');
+ const felipe=await makeUser('Felipe','felipe','felipe123','user','aprovado','Goiânia','De volta aos tempos do qeep!');
+ const maria=await makeUser('Maria','maria','maria123','user','aprovado','Sinop','Oi, gente! 🌹');
+ await makeUser('João','joao','joao123','user','pendente','Goiânia','Quero entrar!');
+ felipe.friends=[maria.id];maria.friends=[felipe.id];
+ state.messages.push({id:uid(),from:maria.id,to:felipe.id,body:'',gift:'💚 HUGS',read:false,at:Date.now()-3600000});
+ state.messages.push({id:uid(),from:maria.id,to:felipe.id,body:'Oi! Lembra dos presentinhos?',gift:'',read:false,at:Date.now()-3500000});
+ state.posts.push({id:uid(),userId:maria.id,img:'',emoji:'🌅',caption:'Pôr do sol de hoje',likes:[felipe.id],comments:[{userId:felipe.id,body:'Lindo!',at:Date.now()-7200000}],at:Date.now()-86400000});
+ state.roomMessages.push({id:uid(),room:'Brasil',userId:maria.id,body:'Boa noite, Brasil! 💚',at:Date.now()-1800000});
+ state.roomMessages.push({id:uid(),room:'Amizade',userId:admin.id,body:'Bem-vindos!',at:Date.now()-1700000});
+ save();
+}
+function avatar(u,sm){return u.avatar?`<img class="avatar ${sm?'sm':''}" src="${u.avatar}" alt="">`:`<div class="avatar ${sm?'sm':''}">${esc((u.name||'?').slice(0,2).toUpperCase())}</div>`}
+function unread(){const u=me();return u?state.messages.filter(m=>m.to===u.id&&!m.read).length:0}
+function shell(title,content){
+ const u=me(),n=unread(),pend=u.role==='admin'?state.users.filter(x=>x.status==='pendente').length:0;
+ const btn=(v,icon,label,badge='')=>`<button class="${view===v?'active':''}" title="${label}" onclick="go('${v}')">${icon}${badge?`<span class="badge">${badge}</span>`:''}</button>`;
+ document.getElementById('app').innerHTML=`
+ <nav class="topbar"><button class="logo" onclick="go('home')">qeepzinho</button>
+ ${btn('qms','✉️','QMS',n||'')}${btn('fotolog','📷','Fotolog')}${btn('salas','💬','Salas')}${btn('amigos','👥','Amigos',pend||'')}${btn('config','⚙️','Configurações')}</nav>
+ <div class="titlebar">${esc(title)}</div><main>${content}</main>`;
+}
+function go(v){view=v;if(v!=='salas')currentRoom=null;render()}
+function render(){const u=me();if(!u)return renderAuth();if(u.status!=='aprovado')return renderPending();
+ ({home:renderHome,qms:renderQMS,fotolog:renderFotolog,salas:renderSalas,amigos:renderAmigos,config:renderConfig,perfil:renderProfile}[view]||renderHome)()}
+function renderAuth(){
+ document.getElementById('app').innerHTML=`<nav class="topbar"><button class="logo">qeepzinho</button><button>✉️</button><button>📷</button><button>💬</button><button>👥</button><button>⚙️</button></nav>
+ <div class="titlebar">${authMode==='login'?'Entrar':'Criar cadastro'}</div><main>
+ <div class="heart">HUGS</div><p class="small muted" style="text-align:center">Versão teste</p>
+ <section class="card"><div class="tabs">
+ <button class="btn ${authMode==='login'?'purple':'ghost'}" onclick="authMode='login';render()">Entrar</button>
+ <button class="btn ${authMode==='cadastro'?'purple':'ghost'}" onclick="authMode='cadastro';render()">Criar cadastro</button></div>
+ ${authMode==='login'?`<form onsubmit="login(event)"><label>Usuário</label><input name="username" required autocomplete="username">
+ <label>Senha</label><input name="password" type="password" required autocomplete="current-password"><br><button class="btn" style="width:100%">Entrar</button></form>`
+ :`<form onsubmit="signup(event)"><label>Nome</label><input name="name" required><label>Usuário</label><input name="username" required>
+ <label>Cidade</label><input name="city"><label>Senha</label><input name="password" type="password" minlength="6" required><br>
+ <button class="btn" style="width:100%">Criar cadastro</button></form>`}</section></main>`;
+}
+async function login(e){e.preventDefault();const f=new FormData(e.target),username=String(f.get('username')).trim().toLowerCase();
+ const u=state.users.find(x=>x.username===username);
+ if(!u||await hash(String(f.get('password')),u.salt)!==u.passwordHash)return alert('Usuário ou senha inválidos.');
+ state.session=u.id;save();view='home';render()}
+async function signup(e){e.preventDefault();const f=new FormData(e.target),username=String(f.get('username')).trim().toLowerCase();
+ if(state.users.some(u=>u.username===username))return alert('Esse usuário já existe.');
+ const u=await makeUser(String(f.get('name')).trim(),username,String(f.get('password')),'user','pendente',String(f.get('city')||''),'');
+ state.session=u.id;save();render()}
+function renderPending(){const u=me();document.getElementById('app').innerHTML=`<div class="titlebar">Cadastro recebido</div><main>
+ <div class="heart">💚</div><section class="card" style="text-align:center"><h2>Aguardando aprovação</h2>
+ <p>Olá, ${esc(u.name)}! Seu cadastro está na fila.</p><button class="btn ghost" onclick="logout()">Sair</button></section></main>`}
+function logout(){state.session=null;save();render()}
+function renderHome(){const u=me();
+ shell('Minha home',`<section class="card"><div class="row">${avatar(u)}<div class="grow"><h2>${esc(u.name)}</h2>
+ <div class="muted">@${esc(u.username)} · ${esc(u.city||'Sem cidade')}</div><p>${esc(u.phrase||'')}</p></div></div>
+ <label>Foto do perfil</label><input type="file" accept="image/*" onchange="uploadAvatar(event)"></section>
+ <div class="tiles">
+ <button class="tile" onclick="go('qms')"><b>✉️</b>QMS ${unread()?`(${unread()})`:''}</button>
+ <button class="tile" onclick="go('fotolog')"><b>📷</b>Fotolog</button>
+ <button class="tile" onclick="go('salas')"><b>💬</b>Salas</button>
+ <button class="tile" onclick="go('amigos')"><b>👥</b>Amigos</button></div>
+ ${u.role==='admin'?adminPending():''}
+ <section class="card" style="margin-top:14px"><h3>Presentinhos</h3><p class="muted">Escolha um amigo na aba Amigos e mande um coração.</p><div class="heart" style="width:170px;height:150px;font-size:32px">HUGS</div></section>`)}
+function adminPending(){const p=state.users.filter(u=>u.status==='pendente');
+ return `<section class="card" style="margin-top:14px"><h3>Cadastros pendentes (${p.length})</h3>
+ ${p.length?p.map(u=>`<div class="row msg">${avatar(u,1)}<div class="grow"><b>${esc(u.name)}</b><div class="small muted">@${esc(u.username)} · ${esc(u.city||'')}</div></div>
+ <button class="btn" onclick="approve('${u.id}',true)">Aprovar</button><button class="btn danger" onclick="approve('${u.id}',false)">Recusar</button></div>`).join(''):'<p class="muted">Nenhum cadastro aguardando.</p>'}</section>`}
+function approve(id,ok){const u=user(id);u.status=ok?'aprovado':'recusado';save();render()}
+async function uploadAvatar(e){const file=e.target.files[0];if(!file)return;if(file.size>800000)return alert('Foto até 800 KB.');
+ me().avatar=await readFile(file);save();render()}
+function readFile(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
+function renderQMS(){const u=me();
+ if(qmsWith)return renderConversation();
+ const list=state.messages.filter(m=>m.to===u.id||m.from===u.id).sort((a,b)=>b.at-a.at);
+ shell('QMS',`<section class="card"><h2>Caixa de entrada</h2>
+ ${list.length?list.map(m=>{const other=user(m.from===u.id?m.to:m.from);return `<div class="row msg ${m.to===u.id&&!m.read?'unread':''}" onclick="openQMS('${other.id}')">
+ ${avatar(other,1)}<div class="grow"><b>${esc(other.name)}</b><div class="small muted">${fmt(m.at)}</div>
+ <div>${m.gift?'🎁 Presentinho: '+esc(m.gift):esc(m.body)}</div></div></div>`}).join(''):'<p class="muted">Nenhuma mensagem ainda.</p>'}</section>
+ <section class="card"><h3>Nova mensagem</h3>${approved().filter(x=>x.id!==u.id).map(x=>`<button class="btn ghost" onclick="openQMS('${x.id}')">${esc(x.name)}</button>`).join('')}</section>`)}
+function openQMS(id){qmsWith=id;state.messages.forEach(m=>{if(m.to===me().id&&m.from===id)m.read=true});save();render()}
+function renderConversation(){const u=me(),other=user(qmsWith);
+ const list=state.messages.filter(m=>(m.from===u.id&&m.to===other.id)||(m.from===other.id&&m.to===u.id)).sort((a,b)=>a.at-b.at);
+ shell('QMS · '+other.name,`<button class="btn ghost" onclick="qmsWith=null;render()">← Voltar</button>
+ <section class="card"><div class="row">${avatar(other)}<div><h2>${esc(other.name)}</h2><div class="muted">${esc(other.city||'')}</div></div></div>
+ ${list.filter(m=>m.gift).slice(-1).map(m=>`<p>Você ${m.to===u.id?'recebeu':'enviou'} um presentinho:</p><div class="heart">${esc(m.gift.split(' ').slice(1).join(' ')||'HUGS')}</div>`).join('')}
+ <div class="chatbox">${list.map(m=>`<div class="bubble ${m.from===u.id?'me':''}">${m.gift?'🎁 '+esc(m.gift):esc(m.body)}<div class="small muted">${fmt(m.at)}</div></div>`).join('')||'<p class="muted">Diga oi!</p>'}</div>
+ <form onsubmit="sendQMS(event)"><label>Mensagem</label><textarea name="body" required rows="2"></textarea><button class="btn">Enviar QMS</button></form>
+ <h3>Enviar presentinho</h3><div class="giftgrid">${GIFTS.map(g=>`<button class="gift" onclick="sendGift('${g[0]} ${g[1]}')">${g[0]}<span>${g[1]}</span></button>`).join('')}</div></section>`)}
+function sendQMS(e){e.preventDefault();const body=new FormData(e.target).get('body');
+ state.messages.push({id:uid(),from:me().id,to:qmsWith,body:String(body),gift:'',read:false,at:Date.now()});save();render()}
+function sendGift(gift){state.messages.push({id:uid(),from:me().id,to:qmsWith,body:'',gift,read:false,at:Date.now()});save();render()}
+function renderFotolog(){const u=me();
+ shell('Fotolog',`<section class="card"><h2>Postar foto</h2><form onsubmit="postPhoto(event)">
+ <label>Foto</label><input name="photo" type="file" accept="image/*"><label>Legenda</label><input name="caption" required>
+ <br><button class="btn">Postar</button></form></section>
+ ${state.posts.slice().sort((a,b)=>b.at-a.at).map(p=>{const a=user(p.userId);return `<article class="card">
+ <div class="row">${avatar(a,1)}<div><b>${esc(a.name)}</b><div class="small muted">${fmt(p.at)}</div></div></div><br>
+ ${p.img?`<img class="postimg" src="${p.img}" alt="">`:`<div class="placeholder">${esc(p.emoji||'📷')}</div>`}
+ <p>${esc(p.caption)}</p><button class="btn ghost" onclick="likePost('${p.id}')">${p.likes.includes(u.id)?'💚':'🤍'} ${p.likes.length}</button>
+ ${(p.comments||[]).map(c=>`<div class="msg"><b>${esc(user(c.userId)?.name||'')}</b> ${esc(c.body)}</div>`).join('')}
+ <form onsubmit="commentPost(event,'${p.id}')"><input name="body" placeholder="Comentar..." required><button class="btn">Comentar</button></form></article>`}).join('')}`)}
+async function postPhoto(e){e.preventDefault();const f=new FormData(e.target),file=f.get('photo');let img='';
+ if(file&&file.size){if(file.size>900000)return alert('Foto até 900 KB.');img=await readFile(file)}
+ state.posts.push({id:uid(),userId:me().id,img,emoji:'📷',caption:String(f.get('caption')),likes:[],comments:[],at:Date.now()});save();render()}
+function likePost(id){const p=state.posts.find(x=>x.id===id),u=me();p.likes=p.likes.includes(u.id)?p.likes.filter(x=>x!==u.id):[...p.likes,u.id];save();render()}
+function commentPost(e,id){e.preventDefault();const p=state.posts.find(x=>x.id===id);
+ p.comments.push({userId:me().id,body:String(new FormData(e.target).get('body')),at:Date.now()});save();render()}
+function renderSalas(){
+ if(currentRoom)return renderRoom();
+ shell('Salas de bate-papo',ROOMS.map(r=>`<section class="card row between"><div><h2>${esc(r)}</h2>
+ <span class="online"></span> ${approved().length} online</div><button class="btn" onclick="currentRoom='${r}';render()">Entrar</button></section>`).join(''))}
+function renderRoom(){const list=state.roomMessages.filter(m=>m.room===currentRoom).sort((a,b)=>a.at-b.at);
+ shell('Sala '+currentRoom,`<button class="btn ghost" onclick="currentRoom=null;render()">← Salas</button>
+ <section class="card"><h3>Online agora</h3>${approved().map(u=>`<span class="btn ghost small"><span class="online"></span> ${esc(u.name)}</span>`).join('')}
+ <div class="chatbox" style="margin-top:12px">${list.map(m=>`<div class="bubble ${m.userId===me().id?'me':''}"><b>${esc(user(m.userId)?.name||'')}</b><br>${esc(m.body)}<div class="small muted">${fmt(m.at)}</div></div>`).join('')||'<p class="muted">Sala quietinha. Puxa assunto!</p>'}</div>
+ <form onsubmit="sendRoom(event)"><label>Mensagem</label><input name="body" required autocomplete="off"><br><button class="btn">Enviar</button></form></section>`)}
+function sendRoom(e){e.preventDefault();state.roomMessages.push({id:uid(),room:currentRoom,userId:me().id,body:String(new FormData(e.target).get('body')),at:Date.now()});save();render()}
+function renderAmigos(){const u=me();
+ shell('Amigos',`${u.role==='admin'?adminPending():''}<section class="card"><h2>Usuários aprovados</h2>
+ ${approved().filter(x=>x.id!==u.id).map(x=>`<div class="row msg">${avatar(x,1)}<div class="grow"><b>${esc(x.name)}</b>
+ <div class="small muted">@${esc(x.username)} · ${esc(x.city||'')}</div><div class="small">${esc(x.phrase||'')}</div></div>
+ <button class="btn ghost" onclick="profileId='${x.id}';view='perfil';render()">Perfil</button>
+ ${u.friends.includes(x.id)?'<span class="btn">Amigo 💚</span>':`<button class="btn" onclick="addFriend('${x.id}')">Adicionar</button>`}
+ <button class="btn purple" onclick="view='qms';openQMS('${x.id}')">QMS</button></div>`).join('')}</section>`)}
+function addFriend(id){const u=me();if(!u.friends.includes(id))u.friends.push(id);const o=user(id);if(o&&!o.friends.includes(u.id))o.friends.push(u.id);save();render()}
+function renderProfile(){const x=user(profileId);if(!x)return renderAmigos();
+ shell('Perfil',`<button class="btn ghost" onclick="go('amigos')">← Amigos</button><section class="card" style="text-align:center">
+ <div style="display:flex;justify-content:center">${avatar(x)}</div><h2>${esc(x.name)}</h2><p class="muted">@${esc(x.username)} · ${esc(x.city||'')}</p>
+ <p>${esc(x.phrase||'')}</p><button class="btn" onclick="addFriend('${x.id}')">Adicionar amigo</button>
+ <button class="btn purple" onclick="view='qms';openQMS('${x.id}')">Enviar QMS</button></section>
+ ${state.posts.filter(p=>p.userId===x.id).map(p=>`<section class="card">${p.img?`<img class="postimg" src="${p.img}">`:`<div class="placeholder">${esc(p.emoji||'📷')}</div>`}<p>${esc(p.caption)}</p></section>`).join('')}`)}
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;if(view==='config')render()});
+function renderConfig(){const u=me();
+ shell('Configurações',`<section class="card"><h2>Meu perfil</h2><form onsubmit="saveConfig(event)">
+ <label>Usuário</label><input value="${esc(u.username)}" disabled>
+ <label>Nome de exibição</label><input name="name" value="${esc(u.name)}" required>
+ <label>Frase</label><input name="phrase" value="${esc(u.phrase||'')}">
+ <label>Cidade</label><input name="city" value="${esc(u.city||'')}">
+ <label>E-mail</label><input name="email" type="email" value="${esc(u.email||'')}">
+ <label>Foto</label><input type="file" accept="image/*" onchange="uploadAvatar(event)">
+ <br><button class="btn">Salvar</button></form></section>
+ <section class="card"><h2>Trocar senha</h2><form onsubmit="changePassword(event)">
+ <label>Nova senha</label><input name="password" type="password" minlength="6" required>
+ <label>Confirmar</label><input name="confirm" type="password" minlength="6" required><br>
+ <button class="btn">Trocar senha</button></form></section>
+ <section class="card"><h2>Aplicativo</h2><button class="btn purple" onclick="installPWA()">📲 Instalar como PWA</button>
+ <p class="small muted">Se o botão não abrir, use o menu do navegador: Adicionar à tela inicial.</p></section>
+ <button class="btn danger" onclick="logout()">Sair</button>`)}
+function saveConfig(e){e.preventDefault();const f=new FormData(e.target),u=me();
+ u.name=String(f.get('name')).trim();u.phrase=String(f.get('phrase'));u.city=String(f.get('city'));u.email=String(f.get('email'));save();alert('Perfil salvo 💚');render()}
+async function changePassword(e){e.preventDefault();const f=new FormData(e.target);
+ if(f.get('password')!==f.get('confirm'))return alert('As senhas não conferem.');
+ const u=me();u.salt=salt();u.passwordHash=await hash(String(f.get('password')),u.salt);save();alert('Senha trocada.');render()}
+async function installPWA(){if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}
+ else alert('Use o menu do navegador: Adicionar à tela inicial.')}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+seed().then(render);
+</script>
+</body>
+</html>
