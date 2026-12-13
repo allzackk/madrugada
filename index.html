@@ -44,7 +44,6 @@ const LEAD_STATUSES = ['Novo','Em contato','Proposta enviada','Sem cobertura','C
 const ROLES = {admin:'Admin', backoffice:'Backoffice', vendedor:'Vendedor'};
 let state = loadState();
 let view = 'painel';
-let authMode = 'login';
 let selectedSaleId = null;
 let editingPlanId = null;
 let editingLeadId = null;
@@ -103,26 +102,15 @@ function logout(){state.session=null;save();render()}
 function renderAuth(){
   document.getElementById('app').innerHTML=`
   <section class="auth">
-    <div class="logo" style="text-align:center;margin-bottom:18px">CRM <span>Internet</span></div>
+    <div class="logo" style="text-align:center;margin-bottom:6px">CRM <span>Internet</span></div>
+    <p class="small muted" style="text-align:center;margin:0 0 18px">Versão teste</p>
     <div class="card">
-      <h1>${authMode==='login'?'Fazer login':'Criar cadastro'}</h1>
-      <p class="muted">${authMode==='login'?'Entre para acompanhar leads, vendas e instalações.':'Cadastro público entra como vendedor. Admin e backoffice são definidos pelo admin.'}</p>
-      <div class="tabs">
-        <button class="btn ${authMode==='login'?'primary':''}" onclick="authMode='login';render()">Fazer login</button>
-        <button class="btn ${authMode==='cadastro'?'primary':''}" onclick="authMode='cadastro';render()">Criar cadastro</button>
-      </div>
-      ${authMode==='login' ? `
+      <h1>Fazer login</h1>
       <form onsubmit="login(event)">
-        <label>Usuário<input name="username" autocomplete="username" required placeholder="admin"></label>
+        <label>Usuário<input name="username" autocomplete="username" required></label>
         <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
         <button class="btn primary">Entrar</button>
-      </form>` : `
-      <form onsubmit="signup(event)">
-        <label>Nome<input name="name" autocomplete="name" required></label>
-        <label>Usuário<input name="username" autocomplete="username" required></label>
-        <label>Senha<input name="password" type="password" autocomplete="new-password" minlength="6" required></label>
-        <button class="btn primary">Criar cadastro de vendedor</button>
-      </form>`}
+      </form>
     </div>
   </section>`;
 }
@@ -132,13 +120,6 @@ async function login(event){
   const user=state.users.find(u=>u.username===username && u.active!==false);
   if(!user || await hashPassword(password,user.salt)!==user.passwordHash) return alert('Usuário ou senha inválidos.');
   user.lastAccess=nowISO(); state.session={userId:user.id,createdAt:nowISO()}; save(); render();
-}
-async function signup(event){
-  event.preventDefault(); const f=new FormData(event.target);
-  const username=String(f.get('username')).trim().toLowerCase();
-  if(state.users.some(u=>u.username===username)) return alert('Esse usuário já existe.');
-  const user=await createUser({name:String(f.get('name')).trim(),username,password:String(f.get('password')),role:'vendedor'});
-  state.session={userId:user.id,createdAt:nowISO()}; save(); render();
 }
 function renderChangePassword(forced=false){
   document.getElementById('app').innerHTML=`<section class="auth"><div class="card">

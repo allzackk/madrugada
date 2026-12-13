@@ -10,7 +10,7 @@ CRM minimalista para venda de planos de internet.
 
 ## Recursos
 
-- Login e cadastro.
+- Login.
 - Perfis admin, backoffice e vendedor.
 - Planos e preços cadastrados pelo admin.
 - Leads com busca e botão WhatsApp.
