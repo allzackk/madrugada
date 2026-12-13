@@ -84,7 +84,9 @@ async function createUser({name,username,password,role='vendedor',mustChangePass
 }
 async function ensureDefaultAdmin(){
   if(state.users.length===0){
-    await createUser({name:'Administrador',username:'admin',password:'admin123',role:'admin',mustChangePassword:true});
+    await createUser({name:'Administrador de teste',username:'admin',password:'admin123',role:'admin'});
+    await createUser({name:'Backoffice de teste',username:'backoffice',password:'backoffice123',role:'backoffice'});
+    await createUser({name:'Vendedor de teste',username:'vendedor',password:'vendedor123',role:'vendedor'});
   }
 }
 function noticeHTML(){
@@ -123,7 +125,7 @@ function renderAuth(){
         <label>Usuário<input name="username" autocomplete="username" required placeholder="admin"></label>
         <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
         <button class="btn primary">Entrar</button>
-        <p class="small muted">Primeiro acesso padrão: usuário <strong>admin</strong>, senha <strong>admin123</strong>. A troca é obrigatória ao entrar.</p>
+        <p class="small muted">Usuários de teste: <strong>admin</strong> / admin123, <strong>backoffice</strong> / backoffice123 e <strong>vendedor</strong> / vendedor123. Troque as senhas antes de usar de verdade.</p>
       </form>` : `
       <form onsubmit="signup(event)">
         <label>Nome<input name="name" autocomplete="name" required></label>

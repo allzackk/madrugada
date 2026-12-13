@@ -18,12 +18,13 @@ https://SEU-USUARIO.github.io/SEU-REPOSITORIO/crm-internet/
 
 ## Primeiro acesso
 
-Se ainda não houver usuários neste navegador, o sistema cria um admin padrão:
+Se ainda não houver usuários neste navegador, o sistema cria três usuários de teste:
 
-- Usuário: `admin`
-- Senha: `admin123`
+- Admin: usuário `admin`, senha `admin123`
+- Backoffice: usuário `backoffice`, senha `backoffice123`
+- Vendedor: usuário `vendedor`, senha `vendedor123`
 
-A troca da senha é obrigatória no primeiro login. Troque imediatamente e não compartilhe a senha padrão.
+Troque as senhas antes de usar de verdade e não compartilhe as senhas padrão.
 
 Cadastro público sempre cria perfil **vendedor**. Perfis **backoffice** e **admin** só podem ser definidos por um admin na tela de equipe.
 
