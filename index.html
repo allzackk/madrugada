@@ -3,35 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8fd400">
 <title>CRM Internet</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <style>
-:root{--bg:#f7f7f5;--card:#fff;--text:#18181b;--muted:#71717a;--line:#e4e4e7;--accent:#2563eb;--accent2:#1d4ed8;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--radius:16px}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
-a{color:var(--accent);text-decoration:none}button,input,select,textarea{font:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:20px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0 22px}
-.logo{font-weight:800;letter-spacing:-.04em;font-size:28px}.logo span{color:var(--accent)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
-.grid{display:grid;gap:16px}.grid2{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}
-@media(max-width:820px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.wrap{padding:14px}}
-h1{font-size:34px;letter-spacing:-.05em;margin:0 0 8px}h2{font-size:22px;letter-spacing:-.03em;margin:0 0 12px}h3{margin:0 0 8px}
+:root{--lime:#a6e000;--lime2:#7ac70c;--lime3:#c8f542;--deep:#3f6212;--ink:#1a2e05;--purple:#7b1e7a;--bg:#f2fbd8;--card:#fdfff4;--muted:#5b6b3f;--line:#cde89a;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Verdana,Geneva,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#eafbc0,#f7fee3 240px);color:var(--ink);font-size:15px}
+a{color:var(--purple);text-decoration:none;font-weight:700}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 28px}
+.iconbar{margin:0 -16px;background:linear-gradient(180deg,var(--lime3),var(--lime) 45%,var(--lime2));border-bottom:3px solid #5da400;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 3px 8px rgba(63,98,18,.25);display:flex;align-items:stretch;overflow-x:auto}
+.iconbar .brand{display:flex;align-items:center;padding:8px 14px;font-size:25px;font-weight:900;letter-spacing:-.06em;color:var(--purple);text-shadow:1px 1px 0 #e9ffb0,-1px -1px 0 rgba(255,255,255,.6);white-space:nowrap}
+.iconbar .brand span{color:#3f6212}
+.iconbtn{flex:1;min-width:74px;border:0;border-left:1px solid rgba(63,98,18,.35);background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 50%);color:#2c4a08;cursor:pointer;padding:8px 4px 7px;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:800}
+.iconbtn svg{width:27px;height:27px;stroke:#2c4a08;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7))}
+.iconbtn.active{background:linear-gradient(180deg,#eaffb0,#b9ec3a 55%,#8fd400);box-shadow:inset 0 2px 6px rgba(63,98,18,.35)}
+.subbar{margin:0 -16px;padding:7px 16px;background:linear-gradient(180deg,#d9f99d,#bef264);border-bottom:1px solid var(--line);color:var(--purple);font-weight:800;font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.subbar .who{color:var(--deep);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 2px 6px rgba(63,98,18,.12),inset 0 1px 0 #fff}
+.grid{display:grid;gap:14px}.grid2{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+h1{font-size:30px;letter-spacing:-.04em;margin:0 0 8px;color:var(--deep)}h2{font-size:20px;margin:0 0 12px;color:var(--purple)}h3{margin:0 0 8px;color:var(--deep)}
 .muted{color:var(--muted)}.small{font-size:13px}
-.btn{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:650}
-.btn:hover{border-color:#cbd5e1}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent2)}
-.btn.danger{color:var(--bad)}.btn.smallbtn{padding:7px 11px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed}
-input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;color:var(--text)}
-label{display:grid;gap:6px;font-size:13px;font-weight:650;color:#3f3f46}form{display:grid;gap:12px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}.grow{flex:1}
-.nav{display:flex;gap:8px;overflow:auto;padding:4px 0 16px}.nav button{white-space:nowrap}
-.nav button.active{background:var(--text);color:#fff;border-color:var(--text)}
-.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;background:#fafafa}
-.pill.ok{color:var(--ok);border-color:#bbf7d0;background:#f0fdf4}.pill.warn{color:var(--warn);border-color:#fde68a;background:#fffbeb}.pill.bad{color:var(--bad);border-color:#fecaca;background:#fef2f2}
-.list{display:grid;gap:12px}.item{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
-.metric{font-size:34px;font-weight:800;letter-spacing:-.05em}.bar{height:8px;background:#f1f5f9;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
-.hidden{display:none!important}.auth{max-width:460px;margin:5vh auto}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-audio{width:100%;margin-top:10px}.history{border-left:2px solid var(--line);padding-left:14px;display:grid;gap:10px}
-.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:14px}.kv b{color:var(--muted);font-weight:650}
-@media(max-width:560px){.kv{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}h1{font-size:29px}}
+.btn{border:1px solid #65a30d;background:linear-gradient(180deg,#eaffb0,#b9ec3a 55%,#8fd400);color:#223d04;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 4px rgba(63,98,18,.25)}
+.btn:hover{filter:brightness(1.05)}
+.btn.primary{background:linear-gradient(180deg,#c8f542,#8fd400 55%,#65a30d);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.btn.plain{background:#fff;border-color:var(--line);box-shadow:none;color:var(--ink)}
+.btn.danger{color:var(--bad)}.btn.smallbtn{padding:6px 11px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;border:1px solid #a3c96b;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+input:disabled{background:#eef7d6;color:var(--muted)}
+label{display:grid;gap:5px;font-size:13px;font-weight:700;color:#365314}form{display:grid;gap:11px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}.grow{flex:1}
+.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;background:#f7fee3}
+.pill.ok{color:var(--ok);border-color:#86efac;background:#f0fdf4}.pill.warn{color:var(--warn);border-color:#fde68a;background:#fffbeb}.pill.bad{color:var(--bad);border-color:#fecaca;background:#fef2f2}
+.list{display:grid;gap:11px}.item{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff}
+.metric{font-size:32px;font-weight:900;letter-spacing:-.04em;color:var(--deep)}
+.bar{height:10px;background:#e7f6c3;border-radius:999px;overflow:hidden;border:1px solid var(--line)}.bar i{display:block;height:100%;background:linear-gradient(180deg,var(--lime3),var(--lime2));border-radius:999px}
+.auth{max-width:440px;margin:6vh auto}
+.logo{font-weight:900;letter-spacing:-.06em;font-size:34px;color:var(--purple);text-shadow:1px 1px 0 #e9ffb0}.logo span{color:var(--lime2)}
+audio{width:100%;margin-top:10px}.history{border-left:3px solid var(--lime);padding-left:14px;display:grid;gap:10px}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:6px 12px;font-size:14px}.kv b{color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}.kv{grid-template-columns:1fr}}
+.tile{border:1px solid #65a30d;border-radius:18px;padding:18px 10px;cursor:pointer;text-align:center;font-weight:900;color:#223d04;background:linear-gradient(180deg,#f4ffd6,#d9f99d 45%,#a6e000);box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 4px 8px rgba(63,98,18,.25)}
+.tile svg{width:40px;height:40px;stroke:#2c4a08;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile:active{transform:translateY(1px)}
+.heart{display:grid;place-items:center;padding:8px 0 2px}
+.heart svg{width:150px;height:135px;filter:drop-shadow(0 8px 8px rgba(63,98,18,.35))}
+.attach{display:grid;gap:8px}.attach img{max-width:100%;max-height:320px;border-radius:12px;border:1px solid var(--line)}
+section#content{padding-top:18px}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
@@ -41,14 +65,21 @@ audio{width:100%;margin-top:10px}.history{border-left:2px solid var(--line);padd
 const STORAGE_KEY = 'crmInternetPagesV1';
 const STATUSES = ['Aguardando auditoria','Em auditoria','Pendente documento','Pendente endereço/cobertura','Pendente contato com cliente','Aprovada','Reprovada','OS gerada','Agendada','Reagendar','Cliente ausente','Sem cobertura','Instalada','Cancelada','Estorno'];
 const LEAD_STATUSES = ['Novo','Em contato','Proposta enviada','Sem cobertura','Convertido','Perdido'];
+const LEAD_ORIGINS = ['Site','Tráfego pago','Indicação','Outro'];
 const ROLES = {admin:'Admin', backoffice:'Backoffice', vendedor:'Vendedor'};
+const MAX_FILE = 5*1024*1024;
+const STORE_FILE_MAX = 800*1024;
 let state = loadState();
 let view = 'painel';
 let selectedSaleId = null;
 let editingPlanId = null;
 let editingLeadId = null;
 let leadSearch = '';
-const recordingUrls = new Map();
+let leadOriginFilter = '';
+let deferredInstall = null;
+const sessionFiles = new Map();
+window.addEventListener('beforeinstallprompt', e=>{e.preventDefault(); deferredInstall=e; const b=document.getElementById('installBtn'); if(b)b.classList.remove('hidden');});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 
 function uid(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36)}
 function nowISO(){return new Date().toISOString()}
@@ -57,10 +88,18 @@ function money(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',c
 function dateBR(v){if(!v)return '—'; const d=new Date(v.length===10?v+'T12:00:00':v); return isNaN(d)?esc(v):d.toLocaleDateString('pt-BR')}
 function dateTimeBR(v){if(!v)return '—'; const d=new Date(v); return isNaN(d)?esc(v):d.toLocaleString('pt-BR')}
 function loadState(){
-  try{const raw=localStorage.getItem(STORAGE_KEY); if(raw){const s=JSON.parse(raw); return {users:[],plans:[],leads:[],sales:[],session:null,...s};}}catch(e){}
-  return {users:[],plans:[],leads:[],sales:[],session:null};
+  let s={users:[],plans:[],leads:[],sales:[],pixPayments:[],session:null};
+  try{const raw=localStorage.getItem(STORAGE_KEY); if(raw)s={...s,...JSON.parse(raw)};}catch(e){}
+  s.users=(s.users||[]).map(u=>({email:'',pixKey:'',leadsLiberado:false,...u}));
+  s.leads=(s.leads||[]).map(l=>({origin:'Outro',...l}));
+  s.sales=(s.sales||[]).map(x=>({phone2:'',email:'',cep:'',street:'',number:'',complement:'',neighborhood:'',uf:'',dueDay:'',notes:'',attachments:{},...x}));
+  s.pixPayments=s.pixPayments||[];
+  return s;
 }
-function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
+function save(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));return true;}
+  catch(e){alert('Espaço do navegador cheio. Remova anexos grandes e tente de novo.');return false;}
+}
 function currentUser(){return state.users.find(u=>u.id===state.session?.userId && u.active!==false) || null}
 function isAdmin(){return currentUser()?.role==='admin'}
 function isBackoffice(){return ['admin','backoffice'].includes(currentUser()?.role)}
@@ -73,7 +112,7 @@ async function hashPassword(password,salt){
 function makeSalt(){const a=new Uint8Array(16);crypto.getRandomValues(a);return [...a].map(b=>b.toString(16).padStart(2,'0')).join('')}
 async function createUser({name,username,password,role='vendedor',mustChangePassword=false}){
   const salt=makeSalt();
-  const user={id:uid(),name,username:username.trim().toLowerCase(),salt,passwordHash:await hashPassword(password,salt),role,active:true,mustChangePassword,createdAt:nowISO(),lastAccess:null};
+  const user={id:uid(),name,username:username.trim().toLowerCase(),email:'',pixKey:'',leadsLiberado:false,salt,passwordHash:await hashPassword(password,salt),role,active:true,mustChangePassword,createdAt:nowISO(),lastAccess:null};
   state.users.push(user); save(); return user;
 }
 async function ensureDefaultAdmin(){
@@ -83,19 +122,42 @@ async function ensureDefaultAdmin(){
     await createUser({name:'Vendedor de teste',username:'vendedor',password:'vendedor123',role:'vendedor'});
   }
 }
+const ICONS={
+ painel:'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
+ leads:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+ vendas:'<svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12h10.8L21 7H6"/></svg>',
+ agenda:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ planos:'<svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
+ equipe:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16 15.2c2.8.1 4.8 1.7 5.5 4.8"/></svg>',
+ config:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg>',
+ sair:'<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>',
+ camera:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7l1.4-2.5h4.2L15.5 7"/></svg>',
+ pix:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1.6"/></svg>'
+};
+function navItems(user){
+  const items=[['painel',user.role==='vendedor'?'Home':'Painel']];
+  if(user.role!=='vendedor' || user.leadsLiberado) items.push(['leads','Leads']);
+  items.push(['vendas','Vendas'],['agenda','Agenda'],['planos','Planos']);
+  if(user.role!=='vendedor') items.push(['equipe','Equipe']);
+  items.push(['config','Config.']);
+  return items;
+}
 function render(){
   const user=currentUser();
   if(!user) return renderAuth();
   if(user.mustChangePassword) return renderChangePassword(true);
-  const titles={painel:'Painel',leads:'Leads',vendas:'Vendas',agenda:'Agenda de instalações',planos:'Planos',equipe:'Equipe e usuários'};
+  if(view==='leads' && user.role==='vendedor' && !user.leadsLiberado) view='painel';
+  if(view==='equipe' && user.role==='vendedor') view='painel';
+  const titles={painel:user.role==='vendedor'?'Home':'Painel',leads:'Leads',vendas:'Vendas',agenda:'Agenda de instalações',planos:'Planos',equipe:'Equipe e usuários',config:'Configurações'};
   document.getElementById('app').innerHTML=`
-    <header class="top">
-      <div><div class="logo">CRM <span>Internet</span></div><div class="muted small">${esc(user.name)} · ${ROLES[user.role]}</div></div>
-      <div class="row"><button class="btn" onclick="showChangePassword()">Trocar senha</button><button class="btn" onclick="logout()">Sair</button></div>
-    </header>
-    <nav class="nav" style="margin-top:16px">${Object.entries(titles).map(([k,v])=>`<button class="btn ${view===k?'active':''}" onclick="go('${k}')">${v}</button>`).join('')}</nav>
+    <nav class="iconbar">
+      <div class="brand">CRM<span>!</span></div>
+      ${navItems(user).map(([k,v])=>`<button class="iconbtn ${view===k?'active':''}" onclick="go('${k}')">${ICONS[k]}<span>${v}</span></button>`).join('')}
+      <button class="iconbtn" onclick="logout()">${ICONS.sair}<span>Sair</span></button>
+    </nav>
+    <div class="subbar"><span>${esc(titles[view]||'')}</span><span class="who">${esc(user.name)} · ${ROLES[user.role]}</span></div>
     <section id="content"></section>`;
-  ({painel:renderDashboard,leads:renderLeads,vendas:renderSales,agenda:renderAgenda,planos:renderPlans,equipe:renderTeam}[view]||renderDashboard)();
+  ({painel:renderDashboard,leads:renderLeads,vendas:renderSales,agenda:renderAgenda,planos:renderPlans,equipe:renderTeam,config:renderConfig}[view]||renderDashboard)();
 }
 function go(next){view=next;selectedSaleId=null;render()}
 function logout(){state.session=null;save();render()}
@@ -119,37 +181,84 @@ async function login(event){
   const username=String(f.get('username')).trim().toLowerCase(); const password=String(f.get('password'));
   const user=state.users.find(u=>u.username===username && u.active!==false);
   if(!user || await hashPassword(password,user.salt)!==user.passwordHash) return alert('Usuário ou senha inválidos.');
-  user.lastAccess=nowISO(); state.session={userId:user.id,createdAt:nowISO()}; save(); render();
+  user.lastAccess=nowISO(); state.session={userId:user.id,createdAt:nowISO()}; save(); view='painel'; render();
 }
 function renderChangePassword(forced=false){
   document.getElementById('app').innerHTML=`<section class="auth"><div class="card">
     <h1>${forced?'Troque a senha padrão':'Trocar senha'}</h1>
-    <p class="muted">${forced?'Por segurança, defina uma nova senha antes de continuar.':'Defina uma nova senha para o seu usuário.'}</p>
     <form onsubmit="changePassword(event)">
       <label>Nova senha<input name="password" type="password" minlength="6" autocomplete="new-password" required></label>
       <label>Confirmar nova senha<input name="confirm" type="password" minlength="6" autocomplete="new-password" required></label>
       <button class="btn primary">Salvar nova senha</button>
-      ${forced?'':'<button type="button" class="btn" onclick="render()">Cancelar</button>'}
+      ${forced?'':'<button type="button" class="btn plain" onclick="render()">Cancelar</button>'}
     </form></div></section>`;
 }
-function showChangePassword(){renderChangePassword(false)}
 async function changePassword(event){
   event.preventDefault(); const f=new FormData(event.target); const password=String(f.get('password'));
   if(password!==String(f.get('confirm'))) return alert('As senhas não conferem.');
   const user=currentUser(); user.salt=makeSalt(); user.passwordHash=await hashPassword(password,user.salt); user.mustChangePassword=false; save(); render();
 }
-function visibleLeads(){const u=currentUser(); return u.role==='vendedor'?state.leads.filter(l=>l.sellerId===u.id):state.leads}
+function visibleLeads(){
+  const u=currentUser();
+  if(u.role!=='vendedor') return state.leads;
+  if(!u.leadsLiberado) return [];
+  return state.leads.filter(l=>['Site','Tráfego pago'].includes(l.origin) && (!l.sellerId || l.sellerId===u.id));
+}
 function visibleSales(){const u=currentUser(); return u.role==='vendedor'?state.sales.filter(s=>s.sellerId===u.id):state.sales}
 function activePlans(){return state.plans.filter(p=>p.active!==false)}
 function statusPill(status){
   const cls=['Aprovada','Instalada','Convertido'].includes(status)?'ok':(['Reprovada','Cancelada','Estorno','Sem cobertura','Perdido'].includes(status)?'bad':'warn');
   return `<span class="pill ${cls}">${esc(status)}</span>`;
 }
+function fileToAttachment(file){
+  return new Promise(resolve=>{
+    if(!file || !file.size) return resolve(null);
+    const meta={name:file.name,size:file.size,type:file.type||'',uploadedAt:nowISO(),dataUrl:''};
+    sessionFiles.set(meta.name+'|'+meta.size+'|'+meta.uploadedAt,URL.createObjectURL(file));
+    meta.sessionKey=meta.name+'|'+meta.size+'|'+meta.uploadedAt;
+    if(file.size<=STORE_FILE_MAX){
+      const r=new FileReader(); r.onload=()=>{meta.dataUrl=String(r.result||'');resolve(meta)}; r.onerror=()=>resolve(meta); r.readAsDataURL(file);
+    } else resolve(meta);
+  });
+}
+function attachmentHTML(label,att){
+  if(!att) return '';
+  const url=att.dataUrl || sessionFiles.get(att.sessionKey) || '';
+  const isImg=(att.type||'').startsWith('image/') || /\.(png|jpe?g|webp|gif)$/i.test(att.name||'');
+  return `<div class="item attach"><strong>${esc(label)}</strong>
+    <div class="small muted">${esc(att.name)} · ${(att.size/1024/1024).toFixed(2)} MB</div>
+    ${url&&isImg?`<img src="${url}" alt="${esc(label)}">`:''}
+    ${url?`<div class="row"><a class="btn smallbtn" href="${url}" target="_blank" rel="noopener">Abrir</a><a class="btn smallbtn plain" href="${url}" download="${esc(att.name)}">Baixar</a></div>`:''}
+  </div>`;
+}
 function renderDashboard(){
+  const user=currentUser();
   const sales=visibleSales(); const leads=visibleLeads(); const now=new Date();
   const monthSales=sales.filter(s=>{const d=new Date(s.createdAt);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()});
   const installed=monthSales.filter(s=>s.status==='Instalada').length;
   const commission=monthSales.filter(s=>!['Reprovada','Cancelada','Estorno'].includes(s.status)).reduce((sum,s)=>sum+Number(s.commission||0),0);
+  if(user.role==='vendedor'){
+    document.getElementById('content').innerHTML=`
+    <div class="heart"><svg viewBox="0 0 100 92"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f542"/><stop offset=".45" stop-color="#65a30d"/><stop offset="1" stop-color="#3f6212"/></linearGradient></defs><path d="M50 86C20 62 6 44 6 27 6 12 17 4 29 4c9 0 17 5 21 13C54 9 62 4 71 4c12 0 23 8 23 23 0 17-14 35-44 59z" fill="url(#hg)"/><ellipse cx="30" cy="20" rx="13" ry="7" fill="rgba(255,255,255,.45)" transform="rotate(-24 30 20)"/><text x="50" y="55" text-anchor="middle" font-size="17" font-weight="900" fill="#eaffb0" transform="rotate(-8 50 50)">VENDAS</text></svg></div>
+    <h1 style="text-align:center">Olá, ${esc(user.name.split(' ')[0])}!</h1>
+    <div class="grid grid3" style="margin:14px 0">
+      <div class="card"><div class="muted small">Vendas no mês</div><div class="metric">${monthSales.length}</div></div>
+      <div class="card"><div class="muted small">Instaladas</div><div class="metric">${installed}</div></div>
+      <div class="card"><div class="muted small">Comissão do mês</div><div class="metric" style="font-size:25px">${money(commission)}</div></div>
+    </div>
+    <div class="tiles">
+      <button class="tile" onclick="go('vendas')">${ICONS.vendas}<div>Nova venda</div></button>
+      ${user.leadsLiberado?`<button class="tile" onclick="go('leads')">${ICONS.leads}<div>Leads (${leads.length})</div></button>`:''}
+      <button class="tile" onclick="go('agenda')">${ICONS.agenda}<div>Agenda</div></button>
+      <button class="tile" onclick="go('planos')">${ICONS.planos}<div>Planos</div></button>
+      <button class="tile" onclick="go('config')">${ICONS.config}<div>Configurações</div></button>
+      <button class="tile" onclick="go('config')">${ICONS.pix}<div>Minha chave Pix</div></button>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>Minhas últimas vendas</h2>
+      ${sales.length?`<div class="list">${sales.slice().reverse().slice(0,5).map(s=>`<div class="item row between"><div><strong>${esc(s.name)}</strong><div class="small muted">${esc(s.planName)} · ${money(s.price)} · Comissão ${money(s.commission)}</div></div>${statusPill(s.status)}</div>`).join('')}</div>`:'<p class="muted">Nenhuma venda ainda.</p>'}
+    </div>`;
+    return;
+  }
   const funnel=STATUSES.map(status=>[status,sales.filter(s=>s.status===status).length]).filter(([,n])=>n>0);
   const max=Math.max(1,...funnel.map(([,n])=>n));
   const ranking={};
@@ -164,17 +273,21 @@ function renderDashboard(){
       <div class="card"><div class="muted small">Leads</div><div class="metric">${leads.length}</div></div>
       <div class="card"><div class="muted small">Vendas no mês</div><div class="metric">${monthSales.length}</div></div>
       <div class="card"><div class="muted small">Instaladas no mês</div><div class="metric">${installed}</div></div>
-      <div class="card"><div class="muted small">Comissão do mês</div><div class="metric" style="font-size:26px">${money(commission)}</div></div>
+      <div class="card"><div class="muted small">Comissão do mês</div><div class="metric" style="font-size:25px">${money(commission)}</div></div>
     </div>
-    <div class="grid grid2" style="margin-top:16px">
-      <div class="card"><h2>Funil de vendas</h2>${funnel.length?funnel.map(([s,n])=>`<div style="margin:12px 0"><div class="row between"><span>${esc(s)}</span><strong>${n}</strong></div><div class="bar"><i style="width:${n/max*100}%"></i></div></div>`).join(''):'<p class="muted">Nenhuma venda ainda.</p>'}</div>
+    <div class="grid grid2" style="margin-top:14px">
+      <div class="card"><h2>Funil de vendas</h2>${funnel.length?funnel.map(([s,n])=>`<div style="margin:11px 0"><div class="row between"><span>${esc(s)}</span><strong>${n}</strong></div><div class="bar"><i style="width:${n/max*100}%"></i></div></div>`).join(''):'<p class="muted">Nenhuma venda ainda.</p>'}</div>
       <div class="card"><h2>Ranking de vendedores</h2>${rank.length?`<div class="list">${rank.map((r,i)=>`<div class="item row between"><div><strong>${i+1}. ${esc(r.name)}</strong><div class="small muted">${r.sales} venda(s) · ${r.installed} instalada(s)</div></div><strong>${money(r.commission)}</strong></div>`).join('')}</div>`:'<p class="muted">Sem vendas para ranquear.</p>'}</div>
     </div>`;
 }
-function renderLeads(){
+function filteredLeads(){
   const q=leadSearch.trim().toLowerCase();
-  const leads=visibleLeads().filter(l=>!q||[l.name,l.phone,l.city,l.neighborhood,l.status].join(' ').toLowerCase().includes(q));
+  return visibleLeads().filter(l=>(!leadOriginFilter||l.origin===leadOriginFilter)&&(!q||[l.name,l.phone,l.city,l.neighborhood,l.status,l.origin].join(' ').toLowerCase().includes(q)));
+}
+function renderLeads(){
+  const user=currentUser();
   const editing=state.leads.find(l=>l.id===editingLeadId);
+  const origins=user.role==='vendedor'?['Site','Tráfego pago']:LEAD_ORIGINS;
   document.getElementById('content').innerHTML=`
   <div class="grid grid2">
     <div class="card"><h2>${editing?'Editar lead':'Novo lead'}</h2>
@@ -182,65 +295,109 @@ function renderLeads(){
         <label>Nome<input name="name" required value="${esc(editing?.name||'')}"></label>
         <label>Telefone / WhatsApp<input name="phone" required value="${esc(editing?.phone||'')}" placeholder="62999999999"></label>
         <div class="grid grid2"><label>Cidade<input name="city" value="${esc(editing?.city||'')}"></label><label>Bairro<input name="neighborhood" value="${esc(editing?.neighborhood||'')}"></label></div>
+        <label>Origem<select name="origin">${origins.map(o=>`<option ${editing?.origin===o?'selected':''}>${o}</option>`).join('')}</select></label>
         <label>Plano de interesse<select name="planId"><option value="">Selecionar plano</option>${activePlans().map(p=>`<option value="${p.id}" ${editing?.planId===p.id?'selected':''}>${esc(p.name)} · ${money(p.price)}</option>`).join('')}</select></label>
         <label>Status<select name="status">${LEAD_STATUSES.map(s=>`<option ${editing?.status===s?'selected':''}>${s}</option>`).join('')}</select></label>
         <label>Próximo contato<input name="nextContact" type="date" value="${esc(editing?.nextContact||'')}"></label>
         <label>Observação<textarea name="notes" rows="3">${esc(editing?.notes||'')}</textarea></label>
-        <div class="row"><button class="btn primary">${editing?'Salvar lead':'Cadastrar lead'}</button>${editing?'<button type="button" class="btn" onclick="editingLeadId=null;render()">Cancelar</button>':''}</div>
+        <div class="row"><button class="btn primary">${editing?'Salvar lead':'Cadastrar lead'}</button>${editing?'<button type="button" class="btn plain" onclick="editingLeadId=null;render()">Cancelar</button>':''}</div>
       </form>
     </div>
-    <div class="card"><div class="row between"><h2>Leads</h2><span class="pill">${leads.length}</span></div>
-      <input placeholder="Buscar por nome, telefone, cidade ou bairro" value="${esc(leadSearch)}" oninput="leadSearch=this.value;renderLeadsListOnly()" id="leadSearch">
-      <div id="leadList" style="margin-top:14px">${leadListHTML(leads)}</div>
+    <div class="card"><div class="row between"><h2>Leads</h2><span class="pill" id="leadCount">${filteredLeads().length}</span></div>
+      <div class="grid grid2">
+        <input placeholder="Buscar" value="${esc(leadSearch)}" oninput="leadSearch=this.value;renderLeadsListOnly()">
+        <select onchange="leadOriginFilter=this.value;renderLeadsListOnly()"><option value="">Todas as origens</option>${origins.map(o=>`<option ${leadOriginFilter===o?'selected':''}>${o}</option>`).join('')}</select>
+      </div>
+      <div id="leadList" style="margin-top:14px">${leadListHTML(filteredLeads())}</div>
     </div>
   </div>`;
 }
 function renderLeadsListOnly(){
-  const q=leadSearch.trim().toLowerCase();
-  const leads=visibleLeads().filter(l=>!q||[l.name,l.phone,l.city,l.neighborhood,l.status].join(' ').toLowerCase().includes(q));
+  const leads=filteredLeads();
   const el=document.getElementById('leadList'); if(el) el.innerHTML=leadListHTML(leads);
+  const c=document.getElementById('leadCount'); if(c) c.textContent=leads.length;
 }
 function leadListHTML(leads){
   if(!leads.length) return '<p class="muted">Nenhum lead encontrado.</p>';
   return `<div class="list">${leads.slice().reverse().map(l=>{
     const plan=state.plans.find(p=>p.id===l.planId); const digits=String(l.phone||'').replace(/\D/g,'');
     return `<div class="item"><div class="row between"><strong>${esc(l.name)}</strong>${statusPill(l.status)}</div>
-      <div class="small muted">${esc(l.phone)} · ${esc(l.city||'—')} ${l.neighborhood?'· '+esc(l.neighborhood):''}</div>
+      <div class="small muted">${esc(l.phone)} · ${esc(l.city||'—')} ${l.neighborhood?'· '+esc(l.neighborhood):''} · ${esc(l.origin||'Outro')}</div>
       <div class="small">${plan?esc(plan.name)+' · '+money(plan.price):'Sem plano selecionado'} · Vendedor: ${esc(sellerName(l.sellerId))}</div>
       ${l.nextContact?`<div class="small muted">Próximo contato: ${dateBR(l.nextContact)}</div>`:''}
       ${l.notes?`<p class="small">${esc(l.notes)}</p>`:''}
       <div class="row" style="margin-top:10px">
         ${digits?`<a class="btn smallbtn" target="_blank" rel="noopener" href="https://wa.me/${digits.startsWith('55')?digits:'55'+digits}">WhatsApp</a>`:''}
-        <button class="btn smallbtn" onclick="editingLeadId='${l.id}';render()">Editar</button>
+        <button class="btn smallbtn plain" onclick="editingLeadId='${l.id}';render()">Editar</button>
         <button class="btn smallbtn" onclick="startSaleFromLead('${l.id}')">Lançar venda</button>
       </div></div>`}).join('')}</div>`;
 }
 function saveLead(event){
   event.preventDefault(); const f=new FormData(event.target); const user=currentUser();
-  const data={name:String(f.get('name')).trim(),phone:String(f.get('phone')).trim(),city:String(f.get('city')).trim(),neighborhood:String(f.get('neighborhood')).trim(),planId:String(f.get('planId')||''),status:String(f.get('status')),nextContact:String(f.get('nextContact')||''),notes:String(f.get('notes')).trim()};
+  const data={name:String(f.get('name')).trim(),phone:String(f.get('phone')).trim(),city:String(f.get('city')).trim(),neighborhood:String(f.get('neighborhood')).trim(),origin:String(f.get('origin')),planId:String(f.get('planId')||''),status:String(f.get('status')),nextContact:String(f.get('nextContact')||''),notes:String(f.get('notes')).trim()};
   if(editingLeadId){Object.assign(state.leads.find(l=>l.id===editingLeadId),data,{updatedAt:nowISO()}); editingLeadId=null;}
   else state.leads.push({id:uid(),...data,sellerId:user.id,createdAt:nowISO()});
   save(); render();
 }
 let saleLeadPrefill=null;
 function startSaleFromLead(id){saleLeadPrefill=id;view='vendas';render()}
+async function lookupCep(input){
+  const cep=input.value.replace(/\D/g,'');
+  input.value=cep.length>5?cep.slice(0,5)+'-'+cep.slice(5,8):cep;
+  const status=document.getElementById('cepStatus');
+  if(cep.length!==8){if(status)status.textContent='';return;}
+  if(status)status.textContent='Buscando CEP...';
+  try{
+    const r=await fetch('https://viacep.com.br/ws/'+cep+'/json/');
+    const d=await r.json();
+    if(d.erro) throw new Error('cep');
+    document.getElementById('saleStreet').value=d.logradouro||'';
+    document.getElementById('saleNeighborhood').value=d.bairro||'';
+    document.getElementById('saleCity').value=d.localidade||'';
+    document.getElementById('saleUf').value=d.uf||'';
+    if(status)status.textContent='Endereço preenchido.';
+    document.getElementById('saleNumber').focus();
+  }catch(e){if(status)status.textContent='CEP não encontrado. Preencha manualmente.';}
+}
 function renderSales(){
   const sales=visibleSales(); const selected=state.sales.find(s=>s.id===selectedSaleId);
   const prefill=state.leads.find(l=>l.id===saleLeadPrefill);
   document.getElementById('content').innerHTML=`
   <div class="grid grid2">
     <div class="card"><h2>Lançar venda</h2>
-      
       <form onsubmit="saveSale(event)" style="margin-top:12px">
         <label>Lead relacionado<select name="leadId" onchange="fillSaleFromLead(this.value)"><option value="">Sem lead</option>${visibleLeads().map(l=>`<option value="${l.id}" ${prefill?.id===l.id?'selected':''}>${esc(l.name)} · ${esc(l.phone)}</option>`).join('')}</select></label>
         <label>Nome do cliente<input id="saleName" name="name" required value="${esc(prefill?.name||'')}"></label>
         <label>CPF/CNPJ<input name="document"></label>
-        <label>Telefone<input id="salePhone" name="phone" required value="${esc(prefill?.phone||'')}"></label>
-        <label>Endereço de instalação<input name="address" required></label>
-        <label>Cidade<input id="saleCity" name="city" value="${esc(prefill?.city||'')}"></label>
+        <div class="grid grid2">
+          <label>Telefone 1<input id="salePhone" name="phone" required value="${esc(prefill?.phone||'')}"></label>
+          <label>Telefone 2<input name="phone2"></label>
+        </div>
+        <label>E-mail<input name="email" type="email"></label>
+        <div class="grid grid2">
+          <label>CEP<input name="cep" inputmode="numeric" maxlength="9" placeholder="00000-000" oninput="lookupCep(this)"></label>
+          <div class="small muted" id="cepStatus" style="align-self:end;padding-bottom:12px"></div>
+        </div>
+        <label>Rua<input id="saleStreet" name="street" required></label>
+        <div class="grid grid3">
+          <label>Número<input id="saleNumber" name="number" required></label>
+          <label>Complemento<input name="complement"></label>
+          <label>UF<input id="saleUf" name="uf" maxlength="2"></label>
+        </div>
+        <div class="grid grid2">
+          <label>Bairro<input id="saleNeighborhood" name="neighborhood" value="${esc(prefill?.neighborhood||'')}"></label>
+          <label>Cidade<input id="saleCity" name="city" value="${esc(prefill?.city||'')}"></label>
+        </div>
         <label>Plano<select id="salePlan" name="planId" required onchange="updateSalePrice()"><option value="">Selecionar plano existente</option>${activePlans().map(p=>`<option value="${p.id}" ${prefill?.planId===p.id?'selected':''}>${esc(p.name)} · ${p.speed} Mbps · ${money(p.price)}</option>`).join('')}</select></label>
         <div class="item" id="salePriceBox">Selecione um plano para ver preço e comissão automáticos.</div>
-        <label>Forma de pagamento<select name="payment"><option>Boleto</option><option>Pix</option><option>Cartão</option><option>Débito automático</option></select></label>
+        <div class="grid grid2">
+          <label>Forma de pagamento<select name="payment"><option>Boleto</option><option>Pix</option><option>Cartão</option><option>Débito automático</option></select></label>
+          <label>Vencimento<select name="dueDay" required><option value="">Selecionar</option><option value="5">Dia 5</option><option value="10">Dia 10</option><option value="15">Dia 15</option></select></label>
+        </div>
+        <label>Documento (imagem ou PDF, até 5 MB)<input name="docFile" type="file" accept="image/*,.pdf,application/pdf"></label>
+        <label>Comprovante de endereço (imagem ou PDF, até 5 MB)<input name="addressFile" type="file" accept="image/*,.pdf,application/pdf"></label>
+        <label>Selfie (imagem, até 5 MB)<input name="selfieFile" type="file" accept="image/*"></label>
+        <label>Observação<textarea name="notes" rows="3"></textarea></label>
         <button class="btn primary" ${activePlans().length?'':'disabled'}>Enviar para auditoria</button>
       </form>
     </div>
@@ -258,7 +415,8 @@ function renderSales(){
 }
 function fillSaleFromLead(id){
   const lead=state.leads.find(l=>l.id===id); if(!lead)return;
-  document.getElementById('saleName').value=lead.name||''; document.getElementById('salePhone').value=lead.phone||''; document.getElementById('saleCity').value=lead.city||'';
+  document.getElementById('saleName').value=lead.name||''; document.getElementById('salePhone').value=lead.phone||'';
+  document.getElementById('saleCity').value=lead.city||''; document.getElementById('saleNeighborhood').value=lead.neighborhood||'';
   if(lead.planId){document.getElementById('salePlan').value=lead.planId;updateSalePrice();}
 }
 function updateSalePrice(){
@@ -266,25 +424,51 @@ function updateSalePrice(){
   const plan=state.plans.find(p=>p.id===select.value);
   box.innerHTML=plan?`<strong>${esc(plan.name)}</strong><div class="small muted">${plan.speed} Mbps · Mensalidade ${money(plan.price)} · Instalação ${money(plan.installationFee)} · Comissão ${plan.commissionPercent}% (${money(plan.price*plan.commissionPercent/100)})</div>`:'Selecione um plano para ver preço e comissão automáticos.';
 }
-function saveSale(event){
+async function saveSale(event){
   event.preventDefault(); const f=new FormData(event.target); const user=currentUser(); const plan=state.plans.find(p=>p.id===f.get('planId'));
   if(!plan)return alert('Selecione um plano existente.');
-  const sale={id:uid(),leadId:String(f.get('leadId')||''),name:String(f.get('name')).trim(),document:String(f.get('document')).trim(),phone:String(f.get('phone')).trim(),address:String(f.get('address')).trim(),city:String(f.get('city')).trim(),planId:plan.id,planName:plan.name,planSpeed:plan.speed,price:Number(plan.price),installationFee:Number(plan.installationFee||0),commissionPercent:Number(plan.commissionPercent||0),commission:Number(plan.price)*Number(plan.commissionPercent||0)/100,payment:String(f.get('payment')),status:'Aguardando auditoria',sellerId:user.id,installDate:'',installPeriod:'',recording:null,createdAt:nowISO(),history:[{status:'Aguardando auditoria',user:user.name,at:nowISO(),note:'Venda lançada pelo vendedor.'}]};
+  const files={document:f.get('docFile'),addressProof:f.get('addressFile'),selfie:f.get('selfieFile')};
+  for(const [k,file] of Object.entries(files)){
+    if(file&&file.size>MAX_FILE)return alert('Arquivo maior que 5 MB: '+file.name);
+    if(file&&file.size&&k==='selfie'&&!file.type.startsWith('image/'))return alert('Selfie precisa ser imagem.');
+    if(file&&file.size&&k!=='selfie'&&!(file.type.startsWith('image/')||file.type==='application/pdf'||/\.pdf$/i.test(file.name)))return alert('Anexo precisa ser imagem ou PDF: '+file.name);
+  }
+  const attachments={};
+  for(const [k,file] of Object.entries(files)){const att=await fileToAttachment(file); if(att)attachments[k]=att;}
+  const street=String(f.get('street')).trim(), number=String(f.get('number')).trim(), complement=String(f.get('complement')).trim();
+  const sale={id:uid(),leadId:String(f.get('leadId')||''),name:String(f.get('name')).trim(),document:String(f.get('document')).trim(),
+    phone:String(f.get('phone')).trim(),phone2:String(f.get('phone2')).trim(),email:String(f.get('email')).trim(),
+    cep:String(f.get('cep')).trim(),street,number,complement,neighborhood:String(f.get('neighborhood')).trim(),city:String(f.get('city')).trim(),uf:String(f.get('uf')).trim().toUpperCase(),
+    address:[street,number,complement].filter(Boolean).join(', '),
+    planId:plan.id,planName:plan.name,planSpeed:plan.speed,price:Number(plan.price),installationFee:Number(plan.installationFee||0),
+    commissionPercent:Number(plan.commissionPercent||0),commission:Number(plan.price)*Number(plan.commissionPercent||0)/100,
+    payment:String(f.get('payment')),dueDay:String(f.get('dueDay')),notes:String(f.get('notes')).trim(),attachments,
+    status:'Aguardando auditoria',sellerId:user.id,installDate:'',installPeriod:'',recording:null,createdAt:nowISO(),
+    history:[{status:'Aguardando auditoria',user:user.name,at:nowISO(),note:'Venda lançada pelo vendedor.'}]};
   state.sales.push(sale);
   const lead=state.leads.find(l=>l.id===sale.leadId); if(lead) lead.status='Convertido';
   selectedSaleId=sale.id; save(); render();
 }
 function saleDetailHTML(s){
-  const canAudit=isBackoffice(); const recordingUrl=recordingUrls.get(s.id);
-  return `<div class="card" style="margin-top:16px"><div class="row between"><h2>${esc(s.name)}</h2>${statusPill(s.status)}</div>
+  const canAudit=isBackoffice(); const recordingUrl=sessionFiles.get('recording:'+s.id);
+  const atts=s.attachments||{};
+  return `<div class="card" style="margin-top:14px"><div class="row between"><h2>${esc(s.name)}</h2>${statusPill(s.status)}</div>
     <div class="kv">
       <b>Plano</b><span>${esc(s.planName)} · ${s.planSpeed} Mbps · ${money(s.price)}</span>
       <b>Comissão</b><span>${money(s.commission)} (${s.commissionPercent}%)</span>
-      <b>Cliente</b><span>${esc(s.phone)} ${s.document?'· '+esc(s.document):''}</span>
-      <b>Endereço</b><span>${esc(s.address)} · ${esc(s.city||'')}</span>
+      <b>Cliente</b><span>${esc(s.phone)}${s.phone2?' · '+esc(s.phone2):''} ${s.document?'· '+esc(s.document):''}</span>
+      ${s.email?`<b>E-mail</b><span>${esc(s.email)}</span>`:''}
+      <b>Endereço</b><span>${esc(s.address)}${s.neighborhood?' · '+esc(s.neighborhood):''} · ${esc(s.city||'')}${s.uf?'/'+esc(s.uf):''}${s.cep?' · CEP '+esc(s.cep):''}</span>
+      <b>Pagamento</b><span>${esc(s.payment||'—')}${s.dueDay?' · Vencimento dia '+esc(s.dueDay):''}</span>
       <b>Vendedor</b><span>${esc(sellerName(s.sellerId))}</span>
       <b>Instalação</b><span>${s.installDate?dateBR(s.installDate)+' · '+esc(s.installPeriod):'Não definida pelo backoffice'}</span>
+      ${s.notes?`<b>Observação</b><span>${esc(s.notes)}</span>`:''}
     </div>
+    ${(atts.document||atts.addressProof||atts.selfie)?`<h3 style="margin-top:18px">Anexos</h3><div class="grid grid3">
+      ${attachmentHTML('Documento',atts.document)}
+      ${attachmentHTML('Comprovante de endereço',atts.addressProof)}
+      ${attachmentHTML('Selfie',atts.selfie)}
+    </div>`:''}
     ${canAudit?`
     <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
     <h3>Backoffice / auditoria</h3>
@@ -294,19 +478,19 @@ function saleDetailHTML(s){
         <label>Data de instalação<input name="installDate" type="date" value="${esc(s.installDate||'')}"></label>
         <label>Período<select name="installPeriod"><option value="">Selecionar</option><option ${s.installPeriod==='Manhã'?'selected':''}>Manhã</option><option ${s.installPeriod==='Tarde'?'selected':''}>Tarde</option></select></label>
       </div>
-      <label>Observação<textarea name="note" rows="2" placeholder="Ex.: cliente confirmou plano, endereço e vencimento"></textarea></label>
+      <label>Observação<textarea name="note" rows="2"></textarea></label>
       <button class="btn primary">Salvar auditoria / agenda</button>
     </form>
     <div class="item" style="margin-top:16px">
       <h3>Gravação da chamada de auditoria</h3>
-      <p class="small muted">Envie mp3, m4a, wav ou ogg até 25 MB.</p>
+      <p class="small muted">mp3, m4a, wav ou ogg até 25 MB.</p>
       ${s.recording?`<div class="small"><strong>${esc(s.recording.name)}</strong> · ${(s.recording.size/1024/1024).toFixed(2)} MB · enviado por ${esc(s.recording.uploadedBy)} em ${dateTimeBR(s.recording.uploadedAt)}</div>`:''}
       ${recordingUrl?`<audio controls src="${recordingUrl}"></audio>`:''}
       <form onsubmit="uploadRecording(event,'${s.id}')" style="margin-top:12px">
         <input type="file" name="recording" accept=".mp3,.m4a,.wav,.ogg,audio/*" required>
         <button class="btn">Subir gravação</button>
       </form>
-    </div>`:`''`}
+    </div>`:''}
     <h3 style="margin-top:20px">Histórico</h3>
     <div class="history">${(s.history||[]).slice().reverse().map(h=>`<div><strong>${esc(h.status)}</strong><div class="small muted">${esc(h.user)} · ${dateTimeBR(h.at)}</div>${h.note?`<div class="small">${esc(h.note)}</div>`:''}</div>`).join('')}</div>
   </div>`;
@@ -326,8 +510,8 @@ function uploadRecording(event,id){
   if(file.size>25*1024*1024)return alert('Arquivo maior que 25 MB.');
   if(!/\.(mp3|m4a|wav|ogg)$/i.test(file.name))return alert('Formato não aceito. Use mp3, m4a, wav ou ogg.');
   const sale=state.sales.find(s=>s.id===id); const user=currentUser();
-  const old=recordingUrls.get(id); if(old)URL.revokeObjectURL(old);
-  recordingUrls.set(id,URL.createObjectURL(file));
+  const old=sessionFiles.get('recording:'+id); if(old)URL.revokeObjectURL(old);
+  sessionFiles.set('recording:'+id,URL.createObjectURL(file));
   sale.recording={name:file.name,size:file.size,type:file.type,uploadedBy:user.name,uploadedAt:nowISO()};
   sale.history ||= []; sale.history.push({status:sale.status,user:user.name,at:nowISO(),note:'Gravação da chamada de auditoria anexada: '+file.name});
   save(); render();
@@ -347,13 +531,13 @@ function renderPlans(){
       <div class="grid grid2"><label>Taxa de instalação<input name="installationFee" type="number" min="0" step="0.01" value="${esc(editing?.installationFee||0)}"></label><label>Comissão %<input name="commissionPercent" type="number" min="0" step="0.01" value="${esc(editing?.commissionPercent||0)}"></label></div>
       <label>Cidade / região<input name="city" value="${esc(editing?.city||'')}" placeholder="Goiânia, Sinop, DF..."></label>
       <label>Status<select name="active"><option value="true" ${editing?.active!==false?'selected':''}>Ativo</option><option value="false" ${editing?.active===false?'selected':''}>Inativo</option></select></label>
-      <div class="row"><button class="btn primary">${editing?'Salvar plano':'Criar plano'}</button>${editing?'<button type="button" class="btn" onclick="editingPlanId=null;render()">Cancelar</button>':''}</div>
-    </form>`:'<p class="muted">Somente o admin cria e altera planos. Vendedor e backoffice veem os planos ativos para lançar e auditar vendas.</p>'}
+      <div class="row"><button class="btn primary">${editing?'Salvar plano':'Criar plano'}</button>${editing?'<button type="button" class="btn plain" onclick="editingPlanId=null;render()">Cancelar</button>':''}</div>
+    </form>`:''}
     </div>
     <div class="card"><h2>Planos cadastrados</h2><div class="list">${state.plans.length?state.plans.map(p=>`
       <div class="item"><div class="row between"><strong>${esc(p.name)}</strong><span class="pill ${p.active!==false?'ok':'bad'}">${p.active!==false?'Ativo':'Inativo'}</span></div>
       <div class="small muted">${p.speed} Mbps · ${money(p.price)}/mês · Instalação ${money(p.installationFee)} · Comissão ${p.commissionPercent}% ${p.city?'· '+esc(p.city):''}</div>
-      ${isAdmin()?`<div class="row" style="margin-top:10px"><button class="btn smallbtn" onclick="editingPlanId='${p.id}';render()">Editar</button><button class="btn smallbtn" onclick="togglePlan('${p.id}')">${p.active!==false?'Desativar':'Ativar'}</button></div>`:''}
+      ${isAdmin()?`<div class="row" style="margin-top:10px"><button class="btn smallbtn plain" onclick="editingPlanId='${p.id}';render()">Editar</button><button class="btn smallbtn" onclick="togglePlan('${p.id}')">${p.active!==false?'Desativar':'Ativar'}</button></div>`:''}
       </div>`).join(''):'<p class="muted">Nenhum plano cadastrado.</p>'}</div></div>
   </div>`;
 }
@@ -366,15 +550,41 @@ function savePlan(event){
   save(); render();
 }
 function togglePlan(id){const p=state.plans.find(x=>x.id===id); if(p&&isAdmin()){p.active=p.active===false;save();render();}}
+function sellerCommission(sellerId){
+  return state.sales.filter(s=>s.sellerId===sellerId&&!['Reprovada','Cancelada','Estorno'].includes(s.status)).reduce((sum,s)=>sum+Number(s.commission||0),0);
+}
+function pixPaymentsHTML(sellerId){
+  const list=state.pixPayments.filter(p=>p.sellerId===sellerId).slice().reverse();
+  if(!list.length) return '';
+  return `<div class="list" style="margin-top:10px">${list.map(p=>`
+    <div class="item"><div class="row between"><strong>Pix ${p.amount?money(p.amount):''}</strong><span class="small muted">${dateTimeBR(p.at)}</span></div>
+    ${p.note?`<div class="small">${esc(p.note)}</div>`:''}
+    ${attachmentHTML('Comprovante Pix',p.file)}
+    </div>`).join('')}</div>`;
+}
 function renderTeam(){
   document.getElementById('content').innerHTML=`<div class="grid grid2">
     <div class="card"><h2>Usuários</h2><div class="list">${state.users.map(u=>`
       <div class="item"><div class="row between"><strong>${esc(u.name)}</strong><span class="pill">${ROLES[u.role]}</span></div>
       <div class="small muted">@${esc(u.username)} · ${u.active!==false?'Ativo':'Inativo'} · Último acesso ${dateTimeBR(u.lastAccess)}</div>
+      ${u.email?`<div class="small">${esc(u.email)}</div>`:''}
+      ${u.role==='vendedor'?`<div class="small" style="margin-top:6px"><strong>Chave Pix:</strong> ${esc(u.pixKey||'—')} · <strong>Comissão:</strong> ${money(sellerCommission(u.id))}</div>`:''}
       ${isAdmin()&&u.id!==currentUser().id?`<div class="row" style="margin-top:10px">
         <select onchange="changeUserRole('${u.id}',this.value)" style="width:auto">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${u.role===k?'selected':''}>${v}</option>`).join('')}</select>
-        <button class="btn smallbtn" onclick="toggleUser('${u.id}')">${u.active!==false?'Desativar':'Ativar'}</button>
-      </div>`:''}</div>`).join('')}</div></div>
+        <button class="btn smallbtn plain" onclick="toggleUser('${u.id}')">${u.active!==false?'Desativar':'Ativar'}</button>
+        ${u.role==='vendedor'?`<button class="btn smallbtn ${u.leadsLiberado?'':'primary'}" onclick="toggleLeads('${u.id}')">${u.leadsLiberado?'Bloquear leads':'Liberar leads'}</button>`:''}
+      </div>`:''}
+      ${isAdmin()&&u.role==='vendedor'?`
+      <form onsubmit="savePixPayment(event,'${u.id}')" style="margin-top:12px">
+        <div class="grid grid2">
+          <label>Valor do Pix<input name="amount" type="number" min="0" step="0.01"></label>
+          <label>Comprovante Pix (PDF ou imagem, até 5 MB)<input name="file" type="file" accept="image/*,.pdf,application/pdf" required></label>
+        </div>
+        <label>Observação<input name="note"></label>
+        <button class="btn smallbtn primary">Anexar comprovante Pix</button>
+      </form>
+      ${pixPaymentsHTML(u.id)}`:''}
+      </div>`).join('')}</div></div>
     <div class="card"><h2>Criar usuário</h2>
     ${isAdmin()?`<form onsubmit="adminCreateUser(event)">
       <label>Nome<input name="name" required></label><label>Usuário<input name="username" required></label>
@@ -383,6 +593,16 @@ function renderTeam(){
       <button class="btn primary">Criar usuário</button>
     </form>`:''}
     </div></div>`;
+}
+async function savePixPayment(event,sellerId){
+  event.preventDefault(); if(!isAdmin())return;
+  const f=new FormData(event.target); const file=f.get('file');
+  if(!file||!file.size)return alert('Selecione o comprovante.');
+  if(file.size>MAX_FILE)return alert('Arquivo maior que 5 MB.');
+  if(!(file.type.startsWith('image/')||file.type==='application/pdf'||/\.pdf$/i.test(file.name)))return alert('Comprovante precisa ser imagem ou PDF.');
+  const att=await fileToAttachment(file);
+  state.pixPayments.push({id:uid(),sellerId,amount:Number(f.get('amount')||0),note:String(f.get('note')).trim(),file:att,by:currentUser().name,at:nowISO()});
+  save(); render();
 }
 async function adminCreateUser(event){
   event.preventDefault(); if(!isAdmin())return;
@@ -393,6 +613,48 @@ async function adminCreateUser(event){
 }
 function changeUserRole(id,role){if(!isAdmin())return; const u=state.users.find(x=>x.id===id); if(u){u.role=role;save();render();}}
 function toggleUser(id){if(!isAdmin())return; const u=state.users.find(x=>x.id===id); if(u){u.active=u.active===false;save();render();}}
+function toggleLeads(id){if(!isAdmin())return; const u=state.users.find(x=>x.id===id); if(u){u.leadsLiberado=!u.leadsLiberado;save();render();}}
+function renderConfig(){
+  const user=currentUser();
+  document.getElementById('content').innerHTML=`<div class="grid grid2">
+    <div class="card"><h2>Meu perfil</h2>
+      <form onsubmit="saveProfile(event)">
+        <label>Nome de exibição<input name="name" required value="${esc(user.name)}"></label>
+        <label>Nome de usuário<input value="${esc(user.username)}" disabled></label>
+        <label>E-mail<input name="email" type="email" value="${esc(user.email||'')}"></label>
+        <label>Chave Pix<input name="pixKey" value="${esc(user.pixKey||'')}"></label>
+        <button class="btn primary">Salvar perfil</button>
+      </form>
+      <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+      <h3>Trocar senha</h3>
+      <form onsubmit="changePassword(event)">
+        <label>Nova senha<input name="password" type="password" minlength="6" autocomplete="new-password" required></label>
+        <label>Confirmar nova senha<input name="confirm" type="password" minlength="6" autocomplete="new-password" required></label>
+        <button class="btn">Salvar nova senha</button>
+      </form>
+    </div>
+    <div>
+      <div class="card"><h2>Aplicativo</h2>
+        <button class="btn primary ${deferredInstall?'':'hidden'}" id="installBtn" onclick="installPwa()">Baixar / instalar aplicativo</button>
+        <p class="small muted" id="installHint">${deferredInstall?'':'No menu do navegador, toque em “Adicionar à tela inicial” ou “Instalar aplicativo”.'}</p>
+      </div>
+      ${user.role==='vendedor'?`<div class="card" style="margin-top:14px"><h2>Comprovantes Pix</h2>${pixPaymentsHTML(user.id)||'<p class="muted">Nenhum comprovante ainda.</p>'}</div>`:''}
+    </div>
+  </div>`;
+}
+function saveProfile(event){
+  event.preventDefault(); const f=new FormData(event.target); const user=currentUser();
+  user.name=String(f.get('name')).trim()||user.name;
+  user.email=String(f.get('email')).trim();
+  user.pixKey=String(f.get('pixKey')).trim();
+  save(); render();
+}
+async function installPwa(){
+  if(!deferredInstall){document.getElementById('installHint').textContent='No menu do navegador, toque em “Adicionar à tela inicial” ou “Instalar aplicativo”.';return;}
+  deferredInstall.prompt();
+  await deferredInstall.userChoice;
+  deferredInstall=null; render();
+}
 ensureDefaultAdmin().then(render);
 </script>
 </body>

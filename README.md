@@ -1,6 +1,6 @@
 # CRM Internet
 
-CRM minimalista para venda de planos de internet.
+Versão teste
 
 ## Acesso
 
@@ -10,10 +10,11 @@ CRM minimalista para venda de planos de internet.
 
 ## Recursos
 
-- Login.
-- Perfis admin, backoffice e vendedor.
+- Login, perfis admin, backoffice e vendedor.
+- Home do vendedor, leads de site e tráfego pago com liberação pelo admin.
 - Planos e preços cadastrados pelo admin.
-- Leads com busca e botão WhatsApp.
-- Vendas com seleção de plano, preço e comissão automáticos.
+- Venda com CEP automático, documento, comprovante de endereço, selfie, dois telefones, e-mail, vencimento e observação.
 - Auditoria pelo backoffice, com status, data de instalação e gravação da chamada.
+- Chave Pix do vendedor e comprovante Pix anexado pelo admin.
+- Configurações de perfil e instalação como aplicativo (PWA).
 - Agenda de instalações, painel do mês, funil e ranking de vendedores.
