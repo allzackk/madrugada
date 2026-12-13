@@ -15,7 +15,7 @@ a{color:var(--accent);text-decoration:none}button,input,select,textarea{font:inh
 .grid{display:grid;gap:16px}.grid2{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:820px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.wrap{padding:14px}}
 h1{font-size:34px;letter-spacing:-.05em;margin:0 0 8px}h2{font-size:22px;letter-spacing:-.03em;margin:0 0 12px}h3{margin:0 0 8px}
-.muted{color:var(--muted)}.small{font-size:13px}.notice{border:1px solid #fde68a;background:#fffbeb;color:#92400e;border-radius:14px;padding:14px;line-height:1.45}
+.muted{color:var(--muted)}.small{font-size:13px}
 .btn{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:650}
 .btn:hover{border-color:#cbd5e1}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent2)}
 .btn.danger{color:var(--bad)}.btn.smallbtn{padding:7px 11px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed}
@@ -38,11 +38,6 @@ audio{width:100%;margin-top:10px}.history{border-left:2px solid var(--line);padd
 <main class="wrap" id="app"></main>
 <script>
 'use strict';
-/*
-  CRM Internet — versão estática para GitHub Pages.
-  Tudo fica no localStorage deste navegador. Não há servidor nem banco compartilhado.
-  Senhas nunca são salvas em texto puro: guardamos apenas hash SHA-256 com salt.
-*/
 const STORAGE_KEY = 'crmInternetPagesV1';
 const STATUSES = ['Aguardando auditoria','Em auditoria','Pendente documento','Pendente endereço/cobertura','Pendente contato com cliente','Aprovada','Reprovada','OS gerada','Agendada','Reagendar','Cliente ausente','Sem cobertura','Instalada','Cancelada','Estorno'];
 const LEAD_STATUSES = ['Novo','Em contato','Proposta enviada','Sem cobertura','Convertido','Perdido'];
@@ -54,7 +49,7 @@ let selectedSaleId = null;
 let editingPlanId = null;
 let editingLeadId = null;
 let leadSearch = '';
-const recordingUrls = new Map(); // URLs temporárias dos áudios enviados nesta sessão.
+const recordingUrls = new Map();
 
 function uid(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36)}
 function nowISO(){return new Date().toISOString()}
@@ -89,9 +84,6 @@ async function ensureDefaultAdmin(){
     await createUser({name:'Vendedor de teste',username:'vendedor',password:'vendedor123',role:'vendedor'});
   }
 }
-function noticeHTML(){
-  return `<div class="notice"><strong>Versão GitHub Pages:</strong> os dados ficam salvos <strong>neste navegador</strong> e não são compartilhados entre vendedor, backoffice e admin. Não use dados reais de clientes em repositório público.</div>`;
-}
 function render(){
   const user=currentUser();
   if(!user) return renderAuth();
@@ -102,7 +94,6 @@ function render(){
       <div><div class="logo">CRM <span>Internet</span></div><div class="muted small">${esc(user.name)} · ${ROLES[user.role]}</div></div>
       <div class="row"><button class="btn" onclick="showChangePassword()">Trocar senha</button><button class="btn" onclick="logout()">Sair</button></div>
     </header>
-    ${noticeHTML()}
     <nav class="nav" style="margin-top:16px">${Object.entries(titles).map(([k,v])=>`<button class="btn ${view===k?'active':''}" onclick="go('${k}')">${v}</button>`).join('')}</nav>
     <section id="content"></section>`;
   ({painel:renderDashboard,leads:renderLeads,vendas:renderSales,agenda:renderAgenda,planos:renderPlans,equipe:renderTeam}[view]||renderDashboard)();
@@ -125,7 +116,6 @@ function renderAuth(){
         <label>Usuário<input name="username" autocomplete="username" required placeholder="admin"></label>
         <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
         <button class="btn primary">Entrar</button>
-        <p class="small muted">Usuários de teste: <strong>admin</strong> / admin123, <strong>backoffice</strong> / backoffice123 e <strong>vendedor</strong> / vendedor123. Troque as senhas antes de usar de verdade.</p>
       </form>` : `
       <form onsubmit="signup(event)">
         <label>Nome<input name="name" autocomplete="name" required></label>
@@ -133,7 +123,6 @@ function renderAuth(){
         <label>Senha<input name="password" type="password" autocomplete="new-password" minlength="6" required></label>
         <button class="btn primary">Criar cadastro de vendedor</button>
       </form>`}
-      <div style="margin-top:16px">${noticeHTML()}</div>
     </div>
   </section>`;
 }
@@ -260,7 +249,7 @@ function renderSales(){
   document.getElementById('content').innerHTML=`
   <div class="grid grid2">
     <div class="card"><h2>Lançar venda</h2>
-      ${activePlans().length?'':'<div class="notice">Nenhum plano ativo. Peça ao admin para cadastrar planos e preços.</div>'}
+      
       <form onsubmit="saveSale(event)" style="margin-top:12px">
         <label>Lead relacionado<select name="leadId" onchange="fillSaleFromLead(this.value)"><option value="">Sem lead</option>${visibleLeads().map(l=>`<option value="${l.id}" ${prefill?.id===l.id?'selected':''}>${esc(l.name)} · ${esc(l.phone)}</option>`).join('')}</select></label>
         <label>Nome do cliente<input id="saleName" name="name" required value="${esc(prefill?.name||'')}"></label>
@@ -329,14 +318,14 @@ function saleDetailHTML(s){
     </form>
     <div class="item" style="margin-top:16px">
       <h3>Gravação da chamada de auditoria</h3>
-      <p class="small muted">Envie mp3, m4a, wav ou ogg até 25 MB. Nesta versão estática, o áudio pode ser ouvido nesta sessão; os metadados ficam salvos, mas o arquivo não é compartilhado entre navegadores.</p>
+      <p class="small muted">Envie mp3, m4a, wav ou ogg até 25 MB.</p>
       ${s.recording?`<div class="small"><strong>${esc(s.recording.name)}</strong> · ${(s.recording.size/1024/1024).toFixed(2)} MB · enviado por ${esc(s.recording.uploadedBy)} em ${dateTimeBR(s.recording.uploadedAt)}</div>`:''}
       ${recordingUrl?`<audio controls src="${recordingUrl}"></audio>`:''}
       <form onsubmit="uploadRecording(event,'${s.id}')" style="margin-top:12px">
         <input type="file" name="recording" accept=".mp3,.m4a,.wav,.ogg,audio/*" required>
         <button class="btn">Subir gravação</button>
       </form>
-    </div>`:`<div class="notice" style="margin-top:16px">Status, data de instalação e gravação de auditoria são definidos pelo backoffice.</div>`}
+    </div>`:`''`}
     <h3 style="margin-top:20px">Histórico</h3>
     <div class="history">${(s.history||[]).slice().reverse().map(h=>`<div><strong>${esc(h.status)}</strong><div class="small muted">${esc(h.user)} · ${dateTimeBR(h.at)}</div>${h.note?`<div class="small">${esc(h.note)}</div>`:''}</div>`).join('')}</div>
   </div>`;
@@ -411,7 +400,7 @@ function renderTeam(){
       <label>Senha temporária<input name="password" type="password" minlength="6" required></label>
       <label>Perfil<select name="role"><option value="vendedor">Vendedor</option><option value="backoffice">Backoffice</option><option value="admin">Admin</option></select></label>
       <button class="btn primary">Criar usuário</button>
-    </form>`:'<p class="muted">Somente o admin gerencia usuários e perfis. Cadastro público sempre entra como vendedor.</p>'}
+    </form>`:''}
     </div></div>`;
 }
 async function adminCreateUser(event){
